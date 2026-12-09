@@ -4,19 +4,19 @@
 Auteur      : Can KESKIN
 Projet      : TP3 - Carte & Calendrier de Noël Auto & Sport Auto (.NET MAUI)
 Fichier     : MainPage.xaml
-Description : Interface HUD futuriste Cyber-Motorsport :
-              - Arrière-plan spatial sombre avec bokeh néon et pluie de vraies BMW
-              - Barre de commande HUD (Thème néon, Hyper-Turbo, Pluie BMW, Son)
-              - Carte cockpit avec guirlande néon, photo HD réelle + ligne scanner,
-                télémétrie en direct (RPM, Vitesse, Température pneus) et navigation ◀ / ▶
-              - Barre de progression et grille des 24 cases (jours futurs verrouillés)
+Description : Version en pile de cartes 3D empilées :
+              - Arrière-plan futuriste avec bokeh néon et pluie de vraies BMW
+              - En-tête HUD (Thème, Hyper-Turbo, Pluie BMW, Son)
+              - Paquet de cartes empilées en 3D (3 cartes d'arrière-plan décalées
+                + carte active au premier plan avec swipe gauche/droite)
+              - Sélecteur compact des 24 cartes en bas (jours futurs verrouillés)
 ============================================================================
 -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AdventCalendar_Can_KESKIN.MainPage">
 
-    <!-- Fond spatial futuriste multi-couleurs -->
+    <!-- Fond spatial futuriste -->
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#040711" Offset="0.0" />
@@ -27,46 +27,46 @@ Description : Interface HUD futuriste Cyber-Motorsport :
 
     <Grid>
 
-        <!-- COUCHE 1 : Bokeh lumineux néon + flocons (non cliquable) -->
+        <!-- COUCHE 1 : Bokeh néon -->
         <AbsoluteLayout
             x:Name="CalqueBokeh"
             InputTransparent="True" />
 
-        <!-- COUCHE 2 : Pluie de vraies photos BMW Série 3, Série 1, M4, F1, Rallye -->
+        <!-- COUCHE 2 : Pluie de vraies BMW et voitures de course -->
         <AbsoluteLayout
             x:Name="CalqueVoitures"
             InputTransparent="True" />
 
-        <!-- COUCHE 3 : Interface Cockpit HUD -->
+        <!-- COUCHE 3 : Interface principale -->
         <ScrollView>
             <VerticalStackLayout
-                Padding="24,18,24,34"
-                Spacing="18"
+                Padding="20,16,20,28"
+                Spacing="16"
                 MaximumWidthRequest="840"
                 HorizontalOptions="Center">
 
                 <!-- ============================================================ -->
-                <!-- 1. BARRE DE COMMANDE HUD FUTURISTE                           -->
+                <!-- 1. BARRE DE COMMANDE HUD                                     -->
                 <!-- ============================================================ -->
                 <Border
                     x:Name="BarreEntete"
                     BackgroundColor="#CC0B1325"
                     Stroke="#00F0FF"
                     StrokeThickness="1.5"
-                    Padding="18,14">
+                    Padding="16,12">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="18" />
                     </Border.StrokeShape>
 
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
                         <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
                             <Label
-                                Text="⚡ NOËL MOTORSPORT // HUD 2026"
-                                FontSize="20"
+                                Text="⚡ NOËL MOTORSPORT // CARTES 3D"
+                                FontSize="19"
                                 FontAttributes="Bold"
                                 TextColor="#F8FAFC" />
                             <Label
-                                Text="Système de télémétrie &amp; anecdotes auto — 24 jours"
+                                Text="Glisse la carte ou utilise ◀ / ▶ pour explorer la pile"
                                 FontSize="12"
                                 TextColor="#94A3B8" />
                         </VerticalStackLayout>
@@ -87,7 +87,7 @@ Description : Interface HUD futuriste Cyber-Motorsport :
 
                             <Button
                                 x:Name="BtnTurbo"
-                                Text="⚡ HYPER-TURBO"
+                                Text="⚡ TURBO"
                                 Clicked="OnTurboClicked"
                                 BackgroundColor="#F59E0B"
                                 TextColor="#111827"
@@ -122,298 +122,359 @@ Description : Interface HUD futuriste Cyber-Motorsport :
                 </Border>
 
                 <!-- ============================================================ -->
-                <!-- 2. CARTE PRINCIPALE COCKPIT + TÉLÉMÉTRIE + PHOTO RÉELLE      -->
+                <!-- 2. PILE DE CARTES EMPILÉES EN EFFET 3D                       -->
                 <!-- ============================================================ -->
-                <Border
-                    x:Name="CarteNoel"
-                    BackgroundColor="#D90B1325"
-                    Stroke="#00F0FF"
-                    StrokeThickness="2"
-                    Padding="24,20">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="24" />
-                    </Border.StrokeShape>
-                    <Border.Shadow>
-                        <Shadow Brush="#00F0FF" Offset="0,0" Radius="24" Opacity="0.28" />
-                    </Border.Shadow>
+                <Grid
+                    x:Name="ZonePileCartes"
+                    HeightRequest="610"
+                    WidthRequest="460"
+                    HorizontalOptions="Center"
+                    Padding="0,12,36,24">
 
-                    <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                    <!-- CARTE EMPILÉE N°3 (la plus au fond) -->
+                    <Border
+                        x:Name="CarteFond3"
+                        BackgroundColor="#B3080F20"
+                        Stroke="#00F0FF"
+                        StrokeThickness="1.5"
+                        Opacity="0.42"
+                        Scale="0.88"
+                        TranslationX="38"
+                        TranslationY="26"
+                        Rotation="6"
+                        ZIndex="1"
+                        InputTransparent="True">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="26" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout VerticalOptions="End" Padding="18">
+                            <Label x:Name="LblFond3" Text="🔒 CARTE SUIVANTE" FontSize="11" TextColor="#94A3B8" HorizontalTextAlignment="End" />
+                        </VerticalStackLayout>
+                    </Border>
 
-                        <!-- Guirlande lumineuse néon clignotante -->
-                        <HorizontalStackLayout
-                            x:Name="GuirlandeNoel"
-                            Spacing="14"
-                            HorizontalOptions="Center" />
+                    <!-- CARTE EMPILÉE N°2 (intermédiaire) -->
+                    <Border
+                        x:Name="CarteFond2"
+                        BackgroundColor="#CC0A1328"
+                        Stroke="#00F0FF"
+                        StrokeThickness="1.8"
+                        Opacity="0.65"
+                        Scale="0.92"
+                        TranslationX="24"
+                        TranslationY="17"
+                        Rotation="4"
+                        ZIndex="2"
+                        InputTransparent="True">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="26" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout VerticalOptions="End" Padding="18">
+                            <Label x:Name="LblFond2" Text="🔒 CARTE SUIVANTE" FontSize="11" TextColor="#CBD5E1" HorizontalTextAlignment="End" />
+                        </VerticalStackLayout>
+                    </Border>
 
-                        <!-- Bandeau Motorsport M -->
-                        <HorizontalStackLayout Spacing="4" HorizontalOptions="Center">
-                            <BoxView Color="#00F0FF" WidthRequest="42" HeightRequest="4" CornerRadius="2" />
-                            <BoxView Color="#1D4ED8" WidthRequest="42" HeightRequest="4" CornerRadius="2" />
-                            <BoxView Color="#FF2A5F" WidthRequest="42" HeightRequest="4" CornerRadius="2" />
-                        </HorizontalStackLayout>
+                    <!-- CARTE EMPILÉE N°1 (juste derrière la carte active) -->
+                    <Border
+                        x:Name="CarteFond1"
+                        BackgroundColor="#E60D1730"
+                        Stroke="#00F0FF"
+                        StrokeThickness="2"
+                        Opacity="0.85"
+                        Scale="0.96"
+                        TranslationX="12"
+                        TranslationY="8"
+                        Rotation="2"
+                        ZIndex="3"
+                        InputTransparent="True">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="26" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout VerticalOptions="End" Padding="18">
+                            <Label x:Name="LblFond1" Text="CARTE SUIVANTE" FontSize="11" FontAttributes="Bold" TextColor="#00F0FF" HorizontalTextAlignment="End" />
+                        </VerticalStackLayout>
+                    </Border>
 
-                        <!-- Navigation ◀ [Badge Case + Catégorie] ▶ -->
-                        <HorizontalStackLayout Spacing="12" HorizontalOptions="Center" VerticalOptions="Center">
-                            <Button
-                                x:Name="BtnPrecedent"
-                                Text="◀"
-                                Clicked="OnJourPrecedentClicked"
-                                BackgroundColor="#1E293B"
-                                TextColor="#00F0FF"
-                                FontSize="14"
-                                FontAttributes="Bold"
-                                CornerRadius="18"
-                                WidthRequest="38"
-                                HeightRequest="38"
-                                Padding="0" />
+                    <!-- CARTE ACTIVE AU PREMIER PLAN (avec gestes Swipe gauche/droite) -->
+                    <Border
+                        x:Name="CartePrincipale"
+                        BackgroundColor="#F20B1326"
+                        Stroke="#00F0FF"
+                        StrokeThickness="2.5"
+                        Padding="20,16"
+                        ZIndex="10">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="26" />
+                        </Border.StrokeShape>
+                        <Border.Shadow>
+                            <Shadow Brush="#000000" Offset="0,14" Radius="26" Opacity="0.65" />
+                        </Border.Shadow>
+                        <Border.GestureRecognizers>
+                            <SwipeGestureRecognizer Direction="Left" Swiped="OnCarteSwipedLeft" />
+                            <SwipeGestureRecognizer Direction="Right" Swiped="OnCarteSwipedRight" />
+                        </Border.GestureRecognizers>
 
+                        <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+
+                            <!-- Guirlande néon clignotante -->
+                            <HorizontalStackLayout
+                                x:Name="GuirlandeNoel"
+                                Spacing="11"
+                                HorizontalOptions="Center" />
+
+                            <!-- Bandeau Motorsport M -->
+                            <HorizontalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <BoxView Color="#00F0FF" WidthRequest="36" HeightRequest="4" CornerRadius="2" />
+                                <BoxView Color="#1D4ED8" WidthRequest="36" HeightRequest="4" CornerRadius="2" />
+                                <BoxView Color="#FF2A5F" WidthRequest="36" HeightRequest="4" CornerRadius="2" />
+                            </HorizontalStackLayout>
+
+                            <!-- Navigation ◀ [Badge Case + Catégorie] ▶ -->
+                            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Button
+                                    x:Name="BtnPrecedent"
+                                    Text="◀"
+                                    Clicked="OnJourPrecedentClicked"
+                                    BackgroundColor="#1E293B"
+                                    TextColor="#00F0FF"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    CornerRadius="18"
+                                    WidthRequest="36"
+                                    HeightRequest="36"
+                                    Padding="0" />
+
+                                <Border
+                                    x:Name="BadgeJourBorder"
+                                    BackgroundColor="#162038"
+                                    Stroke="#00F0FF"
+                                    StrokeThickness="1.2"
+                                    Padding="14,5">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="14" />
+                                    </Border.StrokeShape>
+                                    <Label
+                                        x:Name="LblBadgeJour"
+                                        Text="CASE 09 / 24 • BMW M"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        TextColor="#00F0FF"
+                                        VerticalTextAlignment="Center" />
+                                </Border>
+
+                                <Button
+                                    x:Name="BtnSuivant"
+                                    Text="▶"
+                                    Clicked="OnJourSuivantClicked"
+                                    BackgroundColor="#1E293B"
+                                    TextColor="#00F0FF"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    CornerRadius="18"
+                                    WidthRequest="36"
+                                    HeightRequest="36"
+                                    Padding="0" />
+                            </HorizontalStackLayout>
+
+                            <!-- Prénom & Date -->
+                            <VerticalStackLayout Spacing="1">
+                                <Label
+                                    x:Name="LblPrenom"
+                                    Text="PILOTE : CAN"
+                                    FontSize="23"
+                                    FontAttributes="Bold"
+                                    TextColor="#F8FAFC"
+                                    HorizontalTextAlignment="Center" />
+                                <Label
+                                    x:Name="LblDate"
+                                    Text="Mercredi 9 décembre 2026"
+                                    FontSize="13.5"
+                                    FontAttributes="Bold"
+                                    TextColor="#FFD166"
+                                    HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+
+                            <!-- Vraie photo HD + scanner laser + clic interactif -->
                             <Border
-                                x:Name="BadgeJourBorder"
-                                BackgroundColor="#162038"
+                                x:Name="CadreImage"
+                                BackgroundColor="#060B16"
                                 Stroke="#00F0FF"
-                                StrokeThickness="1.2"
-                                Padding="18,6">
+                                StrokeThickness="2"
+                                WidthRequest="340"
+                                HeightRequest="185"
+                                Padding="0"
+                                HorizontalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="16" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnImageCarteTapped" />
+                                </Border.GestureRecognizers>
+
+                                <Grid>
+                                    <Image
+                                        x:Name="ImgJour"
+                                        Source="bmw_serie3.png"
+                                        Aspect="AspectFill"
+                                        HorizontalOptions="Fill"
+                                        VerticalOptions="Fill" />
+
+                                    <BoxView
+                                        x:Name="LigneScanner"
+                                        Color="#00F0FF"
+                                        HeightRequest="2"
+                                        Opacity="0.75"
+                                        VerticalOptions="Start"
+                                        InputTransparent="True" />
+
+                                    <Border
+                                        BackgroundColor="#B3050814"
+                                        Stroke="#00F0FF"
+                                        StrokeThickness="1"
+                                        Padding="8,3"
+                                        Margin="8"
+                                        HorizontalOptions="End"
+                                        VerticalOptions="Start"
+                                        InputTransparent="True">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="8" />
+                                        </Border.StrokeShape>
+                                        <Label
+                                            x:Name="LblCamHud"
+                                            Text="● LIVE CAM"
+                                            FontSize="10"
+                                            FontAttributes="Bold"
+                                            TextColor="#00FF9D" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <!-- Mini Télémétrie HUD -->
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                <Border Grid.Column="0" BackgroundColor="#111C33" Stroke="#1E3A5F" StrokeThickness="1" Padding="6,6">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                    <VerticalStackLayout Spacing="1">
+                                        <Label Text="RÉGIME" FontSize="9" TextColor="#94A3B8" HorizontalTextAlignment="Center" />
+                                        <Label x:Name="LblTelemetryRpm" Text="8 250 RPM" FontSize="12.5" FontAttributes="Bold" TextColor="#00F0FF" HorizontalTextAlignment="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Border Grid.Column="1" BackgroundColor="#111C33" Stroke="#1E3A5F" StrokeThickness="1" Padding="6,6">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                    <VerticalStackLayout Spacing="1">
+                                        <Label Text="VITESSE" FontSize="9" TextColor="#94A3B8" HorizontalTextAlignment="Center" />
+                                        <Label x:Name="LblTelemetryVitesse" Text="274 KM/H" FontSize="12.5" FontAttributes="Bold" TextColor="#FFD166" HorizontalTextAlignment="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Border Grid.Column="2" BackgroundColor="#111C33" Stroke="#1E3A5F" StrokeThickness="1" Padding="6,6">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                    <VerticalStackLayout Spacing="1">
+                                        <Label Text="PNEUS" FontSize="9" TextColor="#94A3B8" HorizontalTextAlignment="Center" />
+                                        <Label x:Name="LblTelemetryPneus" Text="98 °C" FontSize="12.5" FontAttributes="Bold" TextColor="#00FF9D" HorizontalTextAlignment="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+
+                            <!-- Fait auto du jour -->
+                            <Border
+                                BackgroundColor="#CC060C1A"
+                                Stroke="#1E3A5F"
+                                StrokeThickness="1"
+                                Padding="12,10"
+                                HorizontalOptions="Fill">
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="14" />
                                 </Border.StrokeShape>
                                 <Label
-                                    x:Name="LblBadgeJour"
-                                    Text="CASE 09 / 24 • BMW"
-                                    FontSize="13"
-                                    FontAttributes="Bold"
-                                    TextColor="#00F0FF"
-                                    VerticalTextAlignment="Center" />
+                                    x:Name="LblMessage"
+                                    Text="« Chargement des données... »"
+                                    FontSize="14"
+                                    TextColor="#F1F5F9"
+                                    LineHeight="1.32"
+                                    HorizontalTextAlignment="Center" />
                             </Border>
 
-                            <Button
-                                x:Name="BtnSuivant"
-                                Text="▶"
-                                Clicked="OnJourSuivantClicked"
-                                BackgroundColor="#1E293B"
-                                TextColor="#00F0FF"
-                                FontSize="14"
-                                FontAttributes="Bold"
-                                CornerRadius="18"
-                                WidthRequest="38"
-                                HeightRequest="38"
-                                Padding="0" />
-                        </HorizontalStackLayout>
-
-                        <!-- Prénom et date -->
-                        <VerticalStackLayout Spacing="2">
-                            <Label
-                                x:Name="LblPrenom"
-                                Text="PILOTE : CAN"
-                                FontSize="28"
-                                FontAttributes="Bold"
-                                TextColor="#F8FAFC"
-                                HorizontalTextAlignment="Center" />
-                            <Label
-                                x:Name="LblDate"
-                                Text="Mercredi 9 décembre 2026"
-                                FontSize="15"
-                                FontAttributes="Bold"
-                                TextColor="#FFD166"
-                                HorizontalTextAlignment="Center" />
-                        </VerticalStackLayout>
-
-                        <!-- Cadre photo HD réelle + ligne de scanner holographique -->
-                        <Border
-                            x:Name="CadreImage"
-                            BackgroundColor="#060B16"
-                            Stroke="#00F0FF"
-                            StrokeThickness="2.5"
-                            WidthRequest="380"
-                            HeightRequest="240"
-                            Padding="0"
-                            HorizontalOptions="Center">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="18" />
-                            </Border.StrokeShape>
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnImageCarteTapped" />
-                            </Border.GestureRecognizers>
-
-                            <Grid>
-                                <!-- Vraie photo automobile plein cadre -->
-                                <Image
-                                    x:Name="ImgJour"
-                                    Source="bmw_serie3.png"
-                                    Aspect="AspectFill"
-                                    HorizontalOptions="Fill"
-                                    VerticalOptions="Fill" />
-
-                                <!-- Ligne de scanner laser qui balaie la photo -->
-                                <BoxView
-                                    x:Name="LigneScanner"
-                                    Color="#00F0FF"
-                                    HeightRequest="2"
-                                    Opacity="0.7"
-                                    VerticalOptions="Start"
-                                    InputTransparent="True" />
-
-                                <!-- Badge HUD en haut à droite de la photo -->
-                                <Border
-                                    BackgroundColor="#B3050814"
-                                    Stroke="#00F0FF"
-                                    StrokeThickness="1"
-                                    Padding="8,3"
-                                    Margin="10"
-                                    HorizontalOptions="End"
-                                    VerticalOptions="Start"
-                                    InputTransparent="True">
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="8" />
-                                    </Border.StrokeShape>
+                            <!-- Compte à rebours -->
+                            <Border
+                                Stroke="#FF2A5F"
+                                StrokeThickness="1.2"
+                                Padding="16,8"
+                                HorizontalOptions="Fill">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#4C0519" Offset="0.0" />
+                                        <GradientStop Color="#881337" Offset="1.0" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="14" />
+                                </Border.StrokeShape>
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
                                     <Label
-                                        x:Name="LblCamHud"
-                                        Text="● LIVE CAM"
-                                        FontSize="10"
+                                        x:Name="LblCompteARebours"
+                                        Text="⏳ Plus que X jours avant Noël !"
+                                        FontSize="14.5"
                                         FontAttributes="Bold"
-                                        TextColor="#00FF9D" />
-                                </Border>
-                            </Grid>
-                        </Border>
-
-                        <Label
-                            Text="👆 Touche la photo pour lancer un coup d'accélérateur + bruitage"
-                            FontSize="12"
-                            TextColor="#7DD3FC"
-                            HorizontalTextAlignment="Center" />
-
-                        <!-- Mini tableau de bord Télémétrie en direct -->
-                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" MaximumWidthRequest="580">
-                            <Border Grid.Column="0" BackgroundColor="#111C33" Stroke="#1E3A5F" StrokeThickness="1" Padding="10,8">
-                                <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
-                                <VerticalStackLayout Spacing="2">
-                                    <Label Text="RÉGIME MOTEUR" FontSize="10" TextColor="#94A3B8" HorizontalTextAlignment="Center" />
-                                    <Label x:Name="LblTelemetryRpm" Text="8 250 RPM" FontSize="15" FontAttributes="Bold" TextColor="#00F0FF" HorizontalTextAlignment="Center" />
+                                        TextColor="#FFFDF7"
+                                        HorizontalTextAlignment="Center" />
+                                    <Label
+                                        x:Name="LblTimerSecondes"
+                                        Text=""
+                                        FontSize="11.5"
+                                        TextColor="#FDE047"
+                                        HorizontalTextAlignment="Center" />
                                 </VerticalStackLayout>
                             </Border>
 
-                            <Border Grid.Column="1" BackgroundColor="#111C33" Stroke="#1E3A5F" StrokeThickness="1" Padding="10,8">
-                                <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
-                                <VerticalStackLayout Spacing="2">
-                                    <Label Text="VITESSE CIBLE" FontSize="10" TextColor="#94A3B8" HorizontalTextAlignment="Center" />
-                                    <Label x:Name="LblTelemetryVitesse" Text="274 KM/H" FontSize="15" FontAttributes="Bold" TextColor="#FFD166" HorizontalTextAlignment="Center" />
-                                </VerticalStackLayout>
-                            </Border>
-
-                            <Border Grid.Column="2" BackgroundColor="#111C33" Stroke="#1E3A5F" StrokeThickness="1" Padding="10,8">
-                                <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
-                                <VerticalStackLayout Spacing="2">
-                                    <Label Text="TEMP. PNEUS" FontSize="10" TextColor="#94A3B8" HorizontalTextAlignment="Center" />
-                                    <Label x:Name="LblTelemetryPneus" Text="98 °C" FontSize="15" FontAttributes="Bold" TextColor="#00FF9D" HorizontalTextAlignment="Center" />
-                                </VerticalStackLayout>
-                            </Border>
-                        </Grid>
-
-                        <!-- Fait automobile / sport auto du jour -->
-                        <Border
-                            BackgroundColor="#CC060C1A"
-                            Stroke="#1E3A5F"
-                            StrokeThickness="1.2"
-                            Padding="18,14"
-                            MaximumWidthRequest="620"
-                            HorizontalOptions="Center">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="16" />
-                            </Border.StrokeShape>
-                            <Label
-                                x:Name="LblMessage"
-                                Text="« Chargement des données... »"
-                                FontSize="16.5"
-                                TextColor="#F1F5F9"
-                                LineHeight="1.38"
-                                HorizontalTextAlignment="Center" />
-                        </Border>
-
-                        <!-- Compte à rebours futuriste jusqu'au 25 décembre -->
-                        <Border
-                            Stroke="#FF2A5F"
-                            StrokeThickness="1.5"
-                            Padding="24,12"
-                            HorizontalOptions="Center">
-                            <Border.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Color="#4C0519" Offset="0.0" />
-                                    <GradientStop Color="#881337" Offset="1.0" />
-                                </LinearGradientBrush>
-                            </Border.Background>
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="16" />
-                            </Border.StrokeShape>
-                            <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
-                                <Label
-                                    x:Name="LblCompteARebours"
-                                    Text="⏳ Plus que X jours avant Noël !"
-                                    FontSize="17"
-                                    FontAttributes="Bold"
-                                    TextColor="#FFFDF7"
-                                    HorizontalTextAlignment="Center" />
-                                <Label
-                                    x:Name="LblTimerSecondes"
-                                    Text=""
-                                    FontSize="13"
-                                    TextColor="#FDE047"
-                                    HorizontalTextAlignment="Center" />
-                            </VerticalStackLayout>
-                        </Border>
-
-                    </VerticalStackLayout>
-                </Border>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
 
                 <!-- ============================================================ -->
-                <!-- 3. PROGRESSION + GRILLE DES 24 CASES                         -->
+                <!-- 3. SÉLECTEUR DES 24 CARTES & PROGRESSION                     -->
                 <!-- ============================================================ -->
                 <Border
                     x:Name="CarteGrille"
                     BackgroundColor="#CC0B1325"
                     Stroke="#00F0FF"
                     StrokeThickness="1.5"
-                    Padding="20,18">
+                    Padding="18,14">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="20" />
                     </Border.StrokeShape>
 
-                    <VerticalStackLayout Spacing="12">
-                        <Label
-                            Text="🏁 GARAGE DE L'AVENT — 24 SECTEURS"
-                            FontSize="17"
-                            FontAttributes="Bold"
-                            TextColor="#F8FAFC"
-                            HorizontalTextAlignment="Center" />
-
-                        <VerticalStackLayout Spacing="6" Padding="10,0">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
                             <Label
                                 x:Name="LblProgression"
-                                Text="🏆 Progression : 0 / 24 cases débloquées"
+                                Grid.Column="0"
+                                Text="🏆 Progression : 0 / 24 cartes débloquées"
                                 FontSize="13"
                                 FontAttributes="Bold"
                                 TextColor="#00F0FF"
-                                HorizontalTextAlignment="Center" />
+                                VerticalOptions="Center" />
+                            <Label
+                                x:Name="LblInfoGrille"
+                                Grid.Column="1"
+                                Text="Jours suivants verrouillés 🔒"
+                                FontSize="12"
+                                TextColor="#94A3B8"
+                                VerticalOptions="Center" />
+                        </Grid>
 
-                            <ProgressBar
-                                x:Name="BarreProgression"
-                                Progress="0"
-                                ProgressColor="#00F0FF"
-                                HeightRequest="8" />
-                        </VerticalStackLayout>
+                        <ProgressBar
+                            x:Name="BarreProgression"
+                            Progress="0"
+                            ProgressColor="#00F0FF"
+                            HeightRequest="7" />
 
-                        <Label
-                            x:Name="LblInfoGrille"
-                            Text="Clique sur un secteur ouvert pour charger ses données et son bruitage. Les jours suivants restent verrouillés !"
-                            FontSize="12.5"
-                            TextColor="#94A3B8"
-                            HorizontalTextAlignment="Center" />
-
-                        <!-- Grille 6 colonnes x 4 lignes remplie en C# -->
+                        <!-- Bandeau des 24 cartes (8 colonnes x 3 lignes) -->
                         <Grid
                             x:Name="GrilleJours"
-                            ColumnDefinitions="*,*,*,*,*,*"
-                            RowDefinitions="Auto,Auto,Auto,Auto"
-                            ColumnSpacing="10"
-                            RowSpacing="10" />
+                            ColumnDefinitions="*,*,*,*,*,*,*,*"
+                            RowDefinitions="Auto,Auto,Auto"
+                            ColumnSpacing="8"
+                            RowSpacing="8" />
                     </VerticalStackLayout>
                 </Border>
 

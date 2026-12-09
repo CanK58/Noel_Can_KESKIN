@@ -2,13 +2,12 @@
 // Auteur      : Can KESKIN
 // Projet      : TP3 - Carte & Calendrier de Noël Auto & Sport Auto (.NET MAUI)
 // Fichier     : MainPage.xaml.cs
-// Description : Logique principale du calendrier HUD futuriste :
+// Description : Logique principale du calendrier en pile de cartes 3D :
 //               1. Lecture de calendrier.txt (prénom + 24 faits auto)
 //               2. Verrouillage strict des jours suivants selon DateTime.Today
-//               3. Musique de fond, bruitages par case, mode Hyper-Turbo et clic photo
-//               4. Bokeh néon, scanner laser sur la photo, télémétrie en direct
-//               5. Pluie de vraies voitures (BMW Série 3, Série 1, M4, F1, Rallye)
-//               6. Sélecteur de thème couleur HUD (Cyan, Racing, Émeraude, Or)
+//               3. Effet 3D de pile de cartes (swipe gauche/droite, boutons ◀ / ▶)
+//               4. Musique de fond, bruitages par case, mode Turbo et clic photo
+//               5. Bokeh néon, scanner laser, télémétrie et pluie de vraies BMW
 // ============================================================================
 
 using System.Globalization;
@@ -19,7 +18,7 @@ using Microsoft.Maui.Controls.Shapes;
 namespace AdventCalendar_Can_KESKIN;
 
 /// <summary>
-/// Page principale affichant le cockpit HUD, la carte du jour et les animations.
+/// Page principale affichant le paquet de cartes 3D empilées et le HUD futuriste.
 /// </summary>
 public partial class MainPage : ContentPage
 {
@@ -40,7 +39,7 @@ public partial class MainPage : ContentPage
     private IDispatcherTimer? _timerCompteARebours;
     private IDispatcherTimer? _timerAnimationsFond;
 
-    // Boutons des 24 cases et ampoules de la guirlande
+    // Boutons des 24 cartes et ampoules de la guirlande
     private readonly List<Button> _boutonsJours = new List<Button>();
     private readonly List<Ellipse> _ampoulesGuirlande = new List<Ellipse>();
 
@@ -61,8 +60,9 @@ public partial class MainPage : ContentPage
     private readonly List<double> _voitureVitesse = new List<double>();
     private readonly List<double> _voitureLargeur = new List<double>();
 
-    // États des modes interactifs
+    // États des animations et thèmes
     private bool _pluieActive = true;
+    private bool _animationCarteEnCours = false;
     private double _multiplicateurVitesse = 1.0;
     private double _tempsAnimation = 0;
     private int _indexTheme = 0;
@@ -145,7 +145,7 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Crée 10 ampoules néon clignotantes en haut de la carte cockpit.
+    /// Crée 10 ampoules néon clignotantes en haut de la carte active.
     /// </summary>
     private void CreerGuirlandeNoel()
     {
@@ -158,8 +158,8 @@ public partial class MainPage : ContentPage
         {
             Ellipse ampoule = new Ellipse
             {
-                WidthRequest = 10,
-                HeightRequest = 10,
+                WidthRequest = 9,
+                HeightRequest = 9,
                 Fill = new SolidColorBrush(Color.FromArgb(couleurs[i % couleurs.Length])),
                 Opacity = 0.9
             };
@@ -176,12 +176,12 @@ public partial class MainPage : ContentPage
     {
         string[] couleursBokeh =
         {
-            "#00F0FF", // Cyan néon
-            "#FF2A5F", // Rouge racing
-            "#FFD166", // Or
-            "#00FF9D", // Vert néon
-            "#A855F7", // Violet cyber
-            "#FFFFFF"  // Blanc lumière
+            "#00F0FF",
+            "#FF2A5F",
+            "#FFD166",
+            "#00FF9D",
+            "#A855F7",
+            "#FFFFFF"
         };
 
         for (int i = 0; i < 16; i++)
@@ -211,7 +211,7 @@ public partial class MainPage : ContentPage
 
     /// <summary>
     /// Crée des vignettes de vraies voitures (BMW Série 3, Série 1, M4, F1, Rallye)
-    /// encadrées en style néon qui tombent du ciel en arrière-plan.
+    /// qui tombent du ciel en arrière-plan.
     /// </summary>
     private void CreerPluieVoitures()
     {
@@ -232,7 +232,6 @@ public partial class MainPage : ContentPage
             double x = _random.Next(20, 1200);
             double y = _random.Next(-600, 700);
 
-            // Vignette arrondie avec bordure néon contenant la vraie photo
             Border vignette = new Border
             {
                 Stroke = new SolidColorBrush(Color.FromArgb(i % 2 == 0 ? "#00F0FF" : "#FF2A5F")),
@@ -286,11 +285,11 @@ public partial class MainPage : ContentPage
             _ampoulesGuirlande[i].Opacity = onde > 0 ? 1.0 : 0.25;
         }
 
-        // 2. Balayage du scanner laser sur la photo (de 0 à 236 px)
-        double positionScanner = (0.5 + 0.5 * Math.Sin(_tempsAnimation * 1.4)) * 234;
+        // 2. Balayage du scanner laser sur la photo (de 0 à 180 px)
+        double positionScanner = (0.5 + 0.5 * Math.Sin(_tempsAnimation * 1.4)) * 180;
         LigneScanner.TranslationY = positionScanner;
 
-        // 3. Télémétrie dynamique (varie selon que le mode Hyper-Turbo est actif ou non)
+        // 3. Télémétrie dynamique
         int baseRpm = _multiplicateurVitesse > 1.5 ? 14200 : 8100;
         int rpm = baseRpm + (int)(Math.Sin(_tempsAnimation * 3.0) * 320);
         int vitesse = (_multiplicateurVitesse > 1.5 ? 342 : 268) + (int)(Math.Cos(_tempsAnimation * 2.0) * 8);
@@ -340,7 +339,7 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Crée les 24 cases (1 à 24) dans GrilleJours (6 colonnes x 4 lignes).
+    /// Crée le sélecteur compact des 24 cartes en bas (8 colonnes x 3 lignes).
     /// </summary>
     private void CreerGrilleCalendrier()
     {
@@ -349,17 +348,17 @@ public partial class MainPage : ContentPage
 
         for (int jour = 1; jour <= 24; jour++)
         {
-            int ligne = (jour - 1) / 6;
-            int colonne = (jour - 1) % 6;
+            int ligne = (jour - 1) / 8;
+            int colonne = (jour - 1) % 8;
 
             Button boutonJour = new Button
             {
                 Text = jour.ToString(),
-                FontSize = 15,
+                FontSize = 13,
                 FontAttributes = FontAttributes.Bold,
-                CornerRadius = 12,
-                HeightRequest = 48,
-                Padding = new Thickness(4),
+                CornerRadius = 10,
+                HeightRequest = 38,
+                Padding = new Thickness(2),
                 CommandParameter = jour
             };
 
@@ -398,7 +397,102 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Clic sur une case de la grille : les jours futurs restent strictement verrouillés.
+    /// Anime la pile de cartes en 3D lors du passage à une autre carte :
+    /// la carte du dessus glisse et pivote hors de la pile pendant que la carte suivante avance.
+    /// </summary>
+    /// <param name="nouvelleDate">La date de la nouvelle carte à afficher.</param>
+    /// <param name="direction">+1 pour avancer (vers la gauche), -1 pour reculer (vers la droite).</param>
+    private async Task ChangerCarteAvecEffet3DAsync(DateTime nouvelleDate, int direction)
+    {
+        if (_animationCarteEnCours)
+        {
+            return;
+        }
+
+        _animationCarteEnCours = true;
+
+        // 1. La carte du premier plan s'envole sur le côté avec rotation 3D
+        //    pendant que CarteFond1 avance pour prendre sa place
+        await Task.WhenAll(
+            CartePrincipale.TranslateToAsync(direction * -220, -14, 150, Easing.CubicIn),
+            CartePrincipale.RotateToAsync(direction * -10, 150, Easing.CubicIn),
+            CartePrincipale.FadeToAsync(0.1, 150),
+            CarteFond1.ScaleToAsync(1.0, 150, Easing.CubicOut),
+            CarteFond1.TranslateToAsync(0, 0, 150, Easing.CubicOut),
+            CarteFond1.RotateToAsync(0, 150, Easing.CubicOut)
+        );
+
+        // 2. Mise à jour du contenu avec la nouvelle carte
+        AfficherCarte(nouvelleDate, jouerSon: true);
+
+        // 3. On replace instantanément la pile d'arrière-plan puis on fait apparaître la carte active
+        CarteFond1.Scale = 0.96;
+        CarteFond1.TranslationX = 12;
+        CarteFond1.TranslationY = 8;
+        CarteFond1.Rotation = 2;
+
+        CartePrincipale.TranslationX = direction * 60;
+        CartePrincipale.TranslationY = 0;
+        CartePrincipale.Rotation = direction * 3;
+        CartePrincipale.Scale = 0.95;
+        CartePrincipale.Opacity = 0.4;
+
+        await Task.WhenAll(
+            CartePrincipale.TranslateToAsync(0, 0, 180, Easing.CubicOut),
+            CartePrincipale.RotateToAsync(0, 180, Easing.CubicOut),
+            CartePrincipale.ScaleToAsync(1.0, 180, Easing.CubicOut),
+            CartePrincipale.FadeToAsync(1.0, 180)
+        );
+
+        _animationCarteEnCours = false;
+    }
+
+    /// <summary>
+    /// Petite secousse 3D quand l'utilisateur essaie d'accéder à une carte future verrouillée.
+    /// </summary>
+    private async Task SecouerCarteVerrouilleeAsync(int jourCible)
+    {
+        _ = _audio.JouerBruitageAsync("son_verrouille.wav");
+        LblInfoGrille.Text = $"🔒 Carte {jourCible} verrouillée jusqu'au {jourCible} décembre";
+
+        await CartePrincipale.RotateToAsync(-2.5, 50);
+        await CartePrincipale.RotateToAsync(2.5, 50);
+        await CartePrincipale.RotateToAsync(0, 50);
+    }
+
+    /// <summary>
+    /// Geste Swipe vers la gauche sur la carte : passe à la carte suivante si débloquée.
+    /// </summary>
+    private async void OnCarteSwipedLeft(object? sender, SwipedEventArgs e)
+    {
+        int maxDebloque = ObtenirJourMaxDebloque();
+        if (_dateAffichee.Month == 12 && _dateAffichee.Day < maxDebloque)
+        {
+            await ChangerCarteAvecEffet3DAsync(new DateTime(DateTime.Today.Year, 12, _dateAffichee.Day + 1), direction: 1);
+        }
+        else if (_dateAffichee.Month == 12 && _dateAffichee.Day < 24)
+        {
+            await SecouerCarteVerrouilleeAsync(_dateAffichee.Day + 1);
+        }
+    }
+
+    /// <summary>
+    /// Geste Swipe vers la droite sur la carte : revient à la carte précédente.
+    /// </summary>
+    private async void OnCarteSwipedRight(object? sender, SwipedEventArgs e)
+    {
+        if (_dateAffichee.Month == 12 && _dateAffichee.Day > 1)
+        {
+            int jourPrecedent = Math.Min(_dateAffichee.Day - 1, ObtenirJourMaxDebloque());
+            if (jourPrecedent >= 1)
+            {
+                await ChangerCarteAvecEffet3DAsync(new DateTime(DateTime.Today.Year, 12, jourPrecedent), direction: -1);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Clic sur une case du sélecteur en bas : bascule vers cette carte avec l'effet 3D.
     /// </summary>
     private async void OnCaseJourClicked(object? sender, EventArgs e)
     {
@@ -407,21 +501,49 @@ public partial class MainPage : ContentPage
             if (jourClique > ObtenirJourMaxDebloque())
             {
                 _ = _audio.JouerBruitageAsync("son_verrouille.wav");
-                LblInfoGrille.Text = $"🔒 Accès refusé : le secteur {jourClique} s'ouvrira le {jourClique} décembre.";
+                LblInfoGrille.Text = $"🔒 Patience ! La carte {jourClique} s'ouvrira le {jourClique} décembre";
 
-                await bouton.TranslateToAsync(-6, 0, 50);
-                await bouton.TranslateToAsync(6, 0, 50);
-                await bouton.TranslateToAsync(0, 0, 50);
+                await bouton.TranslateToAsync(-5, 0, 45);
+                await bouton.TranslateToAsync(5, 0, 45);
+                await bouton.TranslateToAsync(0, 0, 45);
                 return;
             }
 
-            LblInfoGrille.Text = "Clique sur un secteur ouvert pour charger ses données et son bruitage. Les jours suivants restent verrouillés !";
-            AfficherCarte(new DateTime(DateTime.Today.Year, 12, jourClique), jouerSon: true);
+            LblInfoGrille.Text = "Jours suivants verrouillés 🔒";
+            int direction = jourClique >= _dateAffichee.Day ? 1 : -1;
+            await ChangerCarteAvecEffet3DAsync(new DateTime(DateTime.Today.Year, 12, jourClique), direction);
         }
     }
 
     /// <summary>
-    /// Change le thème néon de toute l'interface HUD (Cyan, Racing, Émeraude, Or).
+    /// Bouton ◀ : affiche la carte débloquée précédente avec effet 3D.
+    /// </summary>
+    private async void OnJourPrecedentClicked(object? sender, EventArgs e)
+    {
+        if (_dateAffichee.Month == 12 && _dateAffichee.Day > 1)
+        {
+            int jourPrecedent = Math.Min(_dateAffichee.Day - 1, ObtenirJourMaxDebloque());
+            if (jourPrecedent >= 1)
+            {
+                await ChangerCarteAvecEffet3DAsync(new DateTime(DateTime.Today.Year, 12, jourPrecedent), direction: -1);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Bouton ▶ : affiche la carte débloquée suivante avec effet 3D.
+    /// </summary>
+    private async void OnJourSuivantClicked(object? sender, EventArgs e)
+    {
+        int maxDebloque = ObtenirJourMaxDebloque();
+        if (_dateAffichee.Month == 12 && _dateAffichee.Day < maxDebloque)
+        {
+            await ChangerCarteAvecEffet3DAsync(new DateTime(DateTime.Today.Year, 12, _dateAffichee.Day + 1), direction: 1);
+        }
+    }
+
+    /// <summary>
+    /// Change le thème néon de toute la pile de cartes et du HUD.
     /// </summary>
     private void OnThemeClicked(object? sender, EventArgs e)
     {
@@ -435,11 +557,15 @@ public partial class MainPage : ContentPage
         BtnTheme.BorderColor = couleur;
 
         BarreEntete.Stroke = brosse;
-        CarteNoel.Stroke = brosse;
+        CartePrincipale.Stroke = brosse;
+        CarteFond1.Stroke = brosse;
+        CarteFond2.Stroke = brosse;
+        CarteFond3.Stroke = brosse;
         CadreImage.Stroke = brosse;
         BadgeJourBorder.Stroke = brosse;
         CarteGrille.Stroke = brosse;
 
+        LblFond1.TextColor = couleur;
         LblBadgeJour.TextColor = couleur;
         LblProgression.TextColor = couleur;
         BarreProgression.ProgressColor = couleur;
@@ -449,34 +575,7 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Bouton ◀ : affiche la case débloquée précédente.
-    /// </summary>
-    private void OnJourPrecedentClicked(object? sender, EventArgs e)
-    {
-        if (_dateAffichee.Month == 12 && _dateAffichee.Day > 1)
-        {
-            int jourPrecedent = Math.Min(_dateAffichee.Day - 1, ObtenirJourMaxDebloque());
-            if (jourPrecedent >= 1)
-            {
-                AfficherCarte(new DateTime(DateTime.Today.Year, 12, jourPrecedent), jouerSon: true);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Bouton ▶ : affiche la case débloquée suivante (sans dépasser la date du jour).
-    /// </summary>
-    private void OnJourSuivantClicked(object? sender, EventArgs e)
-    {
-        int maxDebloque = ObtenirJourMaxDebloque();
-        if (_dateAffichee.Month == 12 && _dateAffichee.Day < maxDebloque)
-        {
-            AfficherCarte(new DateTime(DateTime.Today.Year, 12, _dateAffichee.Day + 1), jouerSon: true);
-        }
-    }
-
-    /// <summary>
-    /// Bouton ⚡ HYPER-TURBO : accélère les voitures et monte le régime moteur pendant 2,5 s.
+    /// Bouton ⚡ TURBO : accélère les BMW et monte le régime moteur pendant 2,5 secondes.
     /// </summary>
     private async void OnTurboClicked(object? sender, EventArgs e)
     {
@@ -490,7 +589,7 @@ public partial class MainPage : ContentPage
 
         _ = _audio.JouerBruitageAsync("son_turbo.wav");
         _multiplicateurVitesse = 4.5;
-        BtnTurbo.Text = "🔥 BOOST ACTIF";
+        BtnTurbo.Text = "🔥 BOOST !";
         BtnTurbo.BackgroundColor = Color.FromArgb("#EF4444");
         BtnTurbo.TextColor = Color.FromArgb("#FFFFFF");
         LblCamHud.Text = "● TURBO BOOST";
@@ -499,7 +598,7 @@ public partial class MainPage : ContentPage
         await Task.Delay(2500);
 
         _multiplicateurVitesse = 1.0;
-        BtnTurbo.Text = "⚡ HYPER-TURBO";
+        BtnTurbo.Text = "⚡ TURBO";
         BtnTurbo.BackgroundColor = Color.FromArgb("#F59E0B");
         BtnTurbo.TextColor = Color.FromArgb("#111827");
         LblCamHud.Text = "● LIVE CAM";
@@ -507,13 +606,13 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Clic sur la photo : anime le cadre et rejoue le bruitage du jour.
+    /// Clic sur la photo de la carte : anime le cadre et rejoue le bruitage du jour.
     /// </summary>
     private async void OnImageCarteTapped(object? sender, TappedEventArgs e)
     {
         _ = _audio.JouerBruitageAsync(_sonActuel);
 
-        await CadreImage.ScaleToAsync(1.06, 100, Easing.CubicOut);
+        await CadreImage.ScaleToAsync(1.05, 100, Easing.CubicOut);
         await CadreImage.ScaleToAsync(1.0, 150, Easing.BounceOut);
     }
 
@@ -539,7 +638,7 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Détermine une petite étiquette de catégorie selon le nom de l'image.
+    /// Retourne la catégorie associée à l'image pour le badge de la carte.
     /// </summary>
     private string ObtenirCategorie(string nomImage)
     {
@@ -551,7 +650,7 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Met à jour tout l'affichage de la carte pour la date donnée.
+    /// Met à jour tout le contenu de la carte active et des cartes empilées derrière elle.
     /// </summary>
     private void AfficherCarte(DateTime date, bool jouerSon)
     {
@@ -605,14 +704,14 @@ public partial class MainPage : ContentPage
             if (faitDuJour != null)
             {
                 string categorie = ObtenirCategorie(faitDuJour.Image);
-                LblBadgeJour.Text = $"CASE {_dateAffichee.Day:D2} / 24 • {categorie}";
+                LblBadgeJour.Text = $"CARTE {_dateAffichee.Day:D2} / 24 • {categorie}";
                 ImgJour.Source = faitDuJour.Image;
                 LblMessage.Text = $"« {faitDuJour.Texte} »";
                 sonAJouer = faitDuJour.Son;
             }
             else
             {
-                LblBadgeJour.Text = $"CASE {_dateAffichee.Day:D2} / 24";
+                LblBadgeJour.Text = $"CARTE {_dateAffichee.Day:D2} / 24";
                 ImgJour.Source = "f1.png";
                 LblMessage.Text = "« Aucun fait trouvé pour ce jour dans calendrier.txt. »";
             }
@@ -626,13 +725,38 @@ public partial class MainPage : ContentPage
         MettreAJourCompteARebours();
         MettreAJourGrille();
         MettreAJourBoutonsNavigation();
+        MettreAJourCartesEmpilees();
 
         if (jouerSon && !string.IsNullOrEmpty(sonAJouer))
         {
             _ = _audio.JouerBruitageAsync(sonAJouer);
         }
+    }
 
-        _ = AnimerCarteAsync();
+    /// <summary>
+    /// Met à jour les labels des 3 cartes empilées derrière la carte active pour l'effet de paquet 3D.
+    /// </summary>
+    private void MettreAJourCartesEmpilees()
+    {
+        int jourActuel = (_dateAffichee.Month == 12) ? _dateAffichee.Day : 0;
+        int maxDebloque = ObtenirJourMaxDebloque();
+
+        LblFond1.Text = FormaterLabelCarteEmpilee(jourActuel + 1, maxDebloque);
+        LblFond2.Text = FormaterLabelCarteEmpilee(jourActuel + 2, maxDebloque);
+        LblFond3.Text = FormaterLabelCarteEmpilee(jourActuel + 3, maxDebloque);
+    }
+
+    /// <summary>
+    /// Formate le texte affiché en bas d'une carte empilée en arrière-plan.
+    /// </summary>
+    private string FormaterLabelCarteEmpilee(int jour, int maxDebloque)
+    {
+        if (jour > 24)
+        {
+            return "🎄 FIN DU PAQUET";
+        }
+
+        return jour <= maxDebloque ? $"CARTE {jour:D2} • OUVERTE" : $"🔒 CARTE {jour:D2} • VERROUILLÉE";
     }
 
     /// <summary>
@@ -649,7 +773,7 @@ public partial class MainPage : ContentPage
         BtnSuivant.IsEnabled = enAvent && _dateAffichee.Day < maxDebloque;
         BtnSuivant.Opacity = BtnSuivant.IsEnabled ? 1.0 : 0.35;
 
-        LblProgression.Text = $"🏆 Progression : {maxDebloque} / 24 secteurs débloqués";
+        LblProgression.Text = $"🏆 Progression : {maxDebloque} / 24 cartes débloquées";
         BarreProgression.Progress = maxDebloque / 24.0;
     }
 
@@ -686,7 +810,7 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Met à jour les couleurs et l'état (débloqué / verrouillé) des 24 cases.
+    /// Met à jour les couleurs et l'état (débloqué / verrouillé) du sélecteur de 24 cartes.
     /// </summary>
     private void MettreAJourGrille()
     {
@@ -722,14 +846,5 @@ public partial class MainPage : ContentPage
                 bouton.TextColor = Color.FromArgb("#64748B");
             }
         }
-    }
-
-    /// <summary>
-    /// Petite animation d'échelle lors du changement de carte.
-    /// </summary>
-    private async Task AnimerCarteAsync()
-    {
-        CarteNoel.Scale = 0.98;
-        await CarteNoel.ScaleToAsync(1.0, 170, Easing.CubicOut);
     }
 }
