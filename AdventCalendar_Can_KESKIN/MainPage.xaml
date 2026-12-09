@@ -4,232 +4,293 @@
 Auteur      : Can KESKIN
 Projet      : TP3 - Carte & Calendrier de Noël Auto & Sport Auto (.NET MAUI)
 Fichier     : MainPage.xaml
-Description : Interface principale du calendrier de l'Avent sur le thème
-              de l'automobile et du sport automobile :
-              - En-tête avec bouton Son (musique de fond + bruitages)
-              - Carte du jour (prénom, date réelle, image, fait auto, compte à rebours)
-              - Grille des 24 cases (seuls les jours déjà arrivés sont accessibles)
+Description : Interface principale colorée et interactive :
+              - Arrière-plan dégradé avec effets de bokeh lumineux animés
+              - Pluie de voitures (BMW Série 3, Série 1, M4) en arrière-plan
+              - En-tête avec boutons Son et Pluie de voitures
+              - Carte du jour interactive (clic sur l'image = boost + bruitage)
+              - Grille des 24 cases (jours futurs strictement verrouillés)
 ============================================================================
 -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="AdventCalendar_Can_KESKIN.MainPage"
-             BackgroundColor="#6E111A">
+             x:Class="AdventCalendar_Can_KESKIN.MainPage">
 
-    <ScrollView>
-        <!-- Conteneur principal centré -->
-        <VerticalStackLayout
-            Padding="24,20,24,32"
-            Spacing="20"
-            MaximumWidthRequest="760"
-            HorizontalOptions="Center">
+    <!-- Fond dégradé festif et coloré -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#2D0716" Offset="0.0" />
+            <GradientStop Color="#741125" Offset="0.45" />
+            <GradientStop Color="#12382B" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
 
-            <!-- ============================================================ -->
-            <!-- 1. EN-TÊTE : TITRE AUTO & SPORT AUTO + CONTRÔLE DU SON       -->
-            <!-- ============================================================ -->
-            <Border
-                BackgroundColor="#520C13"
-                Stroke="#D4AF37"
-                StrokeThickness="1.5"
-                Padding="18,14">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="16" />
-                </Border.StrokeShape>
+    <!-- Grille racine superposant : 1) Bokeh, 2) Voitures qui tombent, 3) Contenu -->
+    <Grid>
 
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
-                    <!-- Titre thématique à gauche -->
-                    <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
-                        <Label
-                            Text="🏎️ Calendrier de l'Avent Sport Auto"
-                            FontSize="22"
-                            FontAttributes="Bold"
-                            TextColor="#FFFDF7" />
-                        <Label
-                            Text="Un fait sur l'automobile et la course chaque jour jusqu'à Noël"
-                            FontSize="13"
-                            TextColor="#F3D9B1" />
-                    </VerticalStackLayout>
+        <!-- COUCHE 1 : Cercles de bokeh colorés et lumineux (non cliquables) -->
+        <AbsoluteLayout
+            x:Name="CalqueBokeh"
+            InputTransparent="True" />
 
-                    <!-- Bouton pour couper ou réactiver la musique et les bruitages -->
-                    <Button
-                        x:Name="BtnSon"
-                        Grid.Column="1"
-                        Text="🔊 Son : ON"
-                        Clicked="OnSonClicked"
-                        BackgroundColor="#1B5E3A"
-                        TextColor="#FFFDF7"
-                        FontSize="13"
-                        FontAttributes="Bold"
-                        CornerRadius="12"
-                        Padding="14,10"
-                        VerticalOptions="Center" />
-                </Grid>
-            </Border>
+        <!-- COUCHE 2 : Pluie de BMW Série 3, Série 1 et M4 en arrière-plan -->
+        <AbsoluteLayout
+            x:Name="CalqueVoitures"
+            InputTransparent="True" />
 
-            <!-- ============================================================ -->
-            <!-- 2. LA CARTE DE NOËL DU JOUR                                  -->
-            <!-- ============================================================ -->
-            <Border
-                x:Name="CarteNoel"
-                BackgroundColor="#184E32"
-                Stroke="#F4C430"
-                StrokeThickness="2.5"
-                Padding="24,22">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="22" />
-                </Border.StrokeShape>
-                <Border.Shadow>
-                    <Shadow Brush="#000000" Offset="0,8" Radius="18" Opacity="0.4" />
-                </Border.Shadow>
+        <!-- COUCHE 3 : Interface principale défilable -->
+        <ScrollView>
+            <VerticalStackLayout
+                Padding="24,20,24,32"
+                Spacing="20"
+                MaximumWidthRequest="780"
+                HorizontalOptions="Center">
 
-                <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                <!-- ============================================================ -->
+                <!-- 1. EN-TÊTE : TITRE + BOUTONS INTERACTIFS (PLUIE & SON)       -->
+                <!-- ============================================================ -->
+                <Border
+                    BackgroundColor="#CC3B0B19"
+                    Stroke="#FACC15"
+                    StrokeThickness="1.5"
+                    Padding="18,14">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18" />
+                    </Border.StrokeShape>
 
-                    <!-- Décoration drapeau à damier et badge du jour -->
-                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
-                        <Label Text="🏁" FontSize="18" VerticalOptions="Center" />
-                        <Border
-                            BackgroundColor="#8B1E24"
-                            Stroke="#F4C430"
-                            StrokeThickness="1"
-                            Padding="14,5">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="14" />
-                            </Border.StrokeShape>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
                             <Label
-                                x:Name="LblBadgeJour"
-                                Text="Case n°1 / 24"
-                                FontSize="13"
+                                Text="🏎️ Calendrier de l'Avent Sport Auto"
+                                FontSize="22"
                                 FontAttributes="Bold"
                                 TextColor="#FFFDF7" />
-                        </Border>
-                        <Label Text="🎄" FontSize="18" VerticalOptions="Center" />
-                    </HorizontalStackLayout>
-
-                    <!-- Prénom personnalisé (1re ligne de calendrier.txt) -->
-                    <Label
-                        x:Name="LblPrenom"
-                        Text="Bonjour Can !"
-                        FontSize="30"
-                        FontAttributes="Bold"
-                        TextColor="#FFFDF7"
-                        HorizontalTextAlignment="Center" />
-
-                    <!-- Date réelle du jour en français -->
-                    <Label
-                        x:Name="LblDate"
-                        Text="Mercredi 9 décembre 2026"
-                        FontSize="16"
-                        TextColor="#F4C430"
-                        HorizontalTextAlignment="Center" />
-
-                    <!-- Illustration automobile / sport auto du jour -->
-                    <Border
-                        BackgroundColor="#103421"
-                        Stroke="#F4C430"
-                        StrokeThickness="2"
-                        WidthRequest="220"
-                        HeightRequest="220"
-                        Padding="8"
-                        HorizontalOptions="Center">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="20" />
-                        </Border.StrokeShape>
-                        <Image
-                            x:Name="ImgJour"
-                            Source="f1.png"
-                            Aspect="AspectFit"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center" />
-                    </Border>
-
-                    <!-- Fait automobile / sport auto du jour -->
-                    <Border
-                        BackgroundColor="#123C26"
-                        Stroke="#2F7A52"
-                        StrokeThickness="1"
-                        Padding="18,14"
-                        MaximumWidthRequest="580"
-                        HorizontalOptions="Center">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="14" />
-                        </Border.StrokeShape>
-                        <Label
-                            x:Name="LblMessage"
-                            Text="« Chargement du fait du jour... »"
-                            FontSize="17"
-                            FontAttributes="Italic"
-                            TextColor="#FFFDF7"
-                            LineHeight="1.35"
-                            HorizontalTextAlignment="Center" />
-                    </Border>
-
-                    <!-- Bannière du compte à rebours jusqu'au 25 décembre -->
-                    <Border
-                        BackgroundColor="#8B1E24"
-                        Stroke="#F4C430"
-                        StrokeThickness="1.5"
-                        Padding="20,12"
-                        HorizontalOptions="Center">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="16" />
-                        </Border.StrokeShape>
-                        <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
                             <Label
-                                x:Name="LblCompteARebours"
-                                Text="⏳ Plus que X jours avant Noël !"
-                                FontSize="17"
-                                FontAttributes="Bold"
-                                TextColor="#FFFDF7"
-                                HorizontalTextAlignment="Center" />
-                            <Label
-                                x:Name="LblTimerSecondes"
-                                Text=""
+                                Text="Un fait automobile chaque jour jusqu'à Noël"
                                 FontSize="13"
-                                TextColor="#F9DF9F"
-                                HorizontalTextAlignment="Center" />
+                                TextColor="#FDE68A" />
                         </VerticalStackLayout>
-                    </Border>
 
-                </VerticalStackLayout>
-            </Border>
+                        <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                            <Button
+                                x:Name="BtnPluie"
+                                Text="🚗 BMW : ON"
+                                Clicked="OnPluieClicked"
+                                BackgroundColor="#0066B1"
+                                TextColor="#FFFDF7"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                CornerRadius="12"
+                                Padding="12,10" />
 
-            <!-- ============================================================ -->
-            <!-- 3. GRILLE DES 24 CASES (JOURS FUTURS VERROUILLÉS)            -->
-            <!-- ============================================================ -->
-            <Border
-                BackgroundColor="#520C13"
-                Stroke="#D4AF37"
-                StrokeThickness="1.5"
-                Padding="20,18">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="18" />
-                </Border.StrokeShape>
+                            <Button
+                                x:Name="BtnSon"
+                                Text="🔊 Son : ON"
+                                Clicked="OnSonClicked"
+                                BackgroundColor="#10B981"
+                                TextColor="#06281E"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                CornerRadius="12"
+                                Padding="12,10" />
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
 
-                <VerticalStackLayout Spacing="12">
-                    <Label
-                        Text="🏁 Les 24 cases du garage de l'Avent"
-                        FontSize="18"
-                        FontAttributes="Bold"
-                        TextColor="#FFFDF7"
-                        HorizontalTextAlignment="Center" />
+                <!-- ============================================================ -->
+                <!-- 2. LA CARTE DE NOËL DU JOUR (INTERACTIVE)                    -->
+                <!-- ============================================================ -->
+                <Border
+                    x:Name="CarteNoel"
+                    Stroke="#FACC15"
+                    StrokeThickness="2.5"
+                    Padding="24,20">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#E6155338" Offset="0.0" />
+                            <GradientStop Color="#E60D3524" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#000000" Offset="0,10" Radius="22" Opacity="0.45" />
+                    </Border.Shadow>
 
-                    <Label
-                        Text="Clique sur une case ouverte pour revoir son anecdote (et réentendre son bruitage). Les jours suivants restent verrouillés !"
-                        FontSize="13"
-                        TextColor="#F3D9B1"
-                        HorizontalTextAlignment="Center" />
+                    <VerticalStackLayout Spacing="13" HorizontalOptions="Center">
 
-                    <!-- Grille 6 colonnes x 4 lignes remplie en C# avec une boucle for -->
-                    <Grid
-                        x:Name="GrilleJours"
-                        ColumnDefinitions="*,*,*,*,*,*"
-                        RowDefinitions="Auto,Auto,Auto,Auto"
-                        ColumnSpacing="10"
-                        RowSpacing="10" />
-                </VerticalStackLayout>
-            </Border>
+                        <!-- Petite barre tricolore style Motorsport -->
+                        <HorizontalStackLayout Spacing="4" HorizontalOptions="Center">
+                            <BoxView Color="#38BDF8" WidthRequest="34" HeightRequest="5" CornerRadius="3" />
+                            <BoxView Color="#1D4ED8" WidthRequest="34" HeightRequest="5" CornerRadius="3" />
+                            <BoxView Color="#EF4444" WidthRequest="34" HeightRequest="5" CornerRadius="3" />
+                        </HorizontalStackLayout>
 
-        </VerticalStackLayout>
-    </ScrollView>
+                        <!-- Badge du jour -->
+                        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                            <Label Text="🏁" FontSize="18" VerticalOptions="Center" />
+                            <Border
+                                BackgroundColor="#B91C1C"
+                                Stroke="#FACC15"
+                                StrokeThickness="1.2"
+                                Padding="16,5">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="14" />
+                                </Border.StrokeShape>
+                                <Label
+                                    x:Name="LblBadgeJour"
+                                    Text="Case n°1 / 24"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    TextColor="#FFFDF7" />
+                            </Border>
+                            <Label Text="🎄" FontSize="18" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <!-- Prénom personnalisé -->
+                        <Label
+                            x:Name="LblPrenom"
+                            Text="Bonjour Can !"
+                            FontSize="31"
+                            FontAttributes="Bold"
+                            TextColor="#FFFDF7"
+                            HorizontalTextAlignment="Center" />
+
+                        <!-- Date réelle en français -->
+                        <Label
+                            x:Name="LblDate"
+                            Text="Mercredi 9 décembre 2026"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="#FDE047"
+                            HorizontalTextAlignment="Center" />
+
+                        <!-- Illustration cliquable : toucher l'image déclenche un boost + bruitage -->
+                        <Border
+                            x:Name="CadreImage"
+                            BackgroundColor="#103421"
+                            Stroke="#FACC15"
+                            StrokeThickness="2.5"
+                            WidthRequest="225"
+                            HeightRequest="225"
+                            Padding="8"
+                            HorizontalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="22" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnImageCarteTapped" />
+                            </Border.GestureRecognizers>
+                            <Image
+                                x:Name="ImgJour"
+                                Source="f1.png"
+                                Aspect="AspectFit"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+                        </Border>
+
+                        <Label
+                            Text="👆 Touche l'illustration pour réentendre le bruitage !"
+                            FontSize="12"
+                            TextColor="#A7F3D0"
+                            HorizontalTextAlignment="Center" />
+
+                        <!-- Fait automobile / sport auto du jour -->
+                        <Border
+                            BackgroundColor="#CC0B2B1D"
+                            Stroke="#34D399"
+                            StrokeThickness="1.2"
+                            Padding="18,14"
+                            MaximumWidthRequest="580"
+                            HorizontalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+                            <Label
+                                x:Name="LblMessage"
+                                Text="« Chargement du fait du jour... »"
+                                FontSize="17"
+                                FontAttributes="Italic"
+                                TextColor="#FFFDF7"
+                                LineHeight="1.35"
+                                HorizontalTextAlignment="Center" />
+                        </Border>
+
+                        <!-- Bannière du compte à rebours jusqu'au 25 décembre -->
+                        <Border
+                            Stroke="#FACC15"
+                            StrokeThickness="1.5"
+                            Padding="22,12"
+                            HorizontalOptions="Center">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#991B1B" Offset="0.0" />
+                                    <GradientStop Color="#C2410C" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                                <Label
+                                    x:Name="LblCompteARebours"
+                                    Text="⏳ Plus que X jours avant Noël !"
+                                    FontSize="17"
+                                    FontAttributes="Bold"
+                                    TextColor="#FFFDF7"
+                                    HorizontalTextAlignment="Center" />
+                                <Label
+                                    x:Name="LblTimerSecondes"
+                                    Text=""
+                                    FontSize="13"
+                                    TextColor="#FEF08A"
+                                    HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ============================================================ -->
+                <!-- 3. GRILLE DES 24 CASES (JOURS FUTURS VERROUILLÉS)            -->
+                <!-- ============================================================ -->
+                <Border
+                    BackgroundColor="#CC3B0B19"
+                    Stroke="#FACC15"
+                    StrokeThickness="1.5"
+                    Padding="20,18">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="12">
+                        <Label
+                            Text="🏁 Les 24 cases du garage de l'Avent"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#FFFDF7"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            Text="Clique sur une case ouverte pour revoir son anecdote et déclencher son bruitage. Les jours suivants restent verrouillés !"
+                            FontSize="13"
+                            TextColor="#FDE68A"
+                            HorizontalTextAlignment="Center" />
+
+                        <!-- Grille 6 colonnes x 4 lignes remplie en C# -->
+                        <Grid
+                            x:Name="GrilleJours"
+                            ColumnDefinitions="*,*,*,*,*,*"
+                            RowDefinitions="Auto,Auto,Auto,Auto"
+                            ColumnSpacing="10"
+                            RowSpacing="10" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
 
 </ContentPage>

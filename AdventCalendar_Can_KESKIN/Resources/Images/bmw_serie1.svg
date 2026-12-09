@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 140">
+  <!-- BMW Serie 1 compacte (profil dynamique) -->
+  <ellipse cx="128" cy="120" rx="96" ry="10" fill="#000000" opacity="0.28"/>
+  <!-- Carrosserie rouge sportif -->
+  <path d="M32 94 L38 66 L54 40 L146 38 L194 60 L228 70 L232 94 L216 100 L42 100 Z" fill="#E63946"/>
+  <!-- Bas de caisse noir -->
+  <rect x="44" y="92" width="172" height="7" rx="3" fill="#1F2937"/>
+  <!-- Vitres compacte -->
+  <path d="M56 64 L64 44 L118 44 L118 64 Z" fill="#BAE6FD"/>
+  <path d="M123 44 L145 44 L182 64 L123 64 Z" fill="#BAE6FD"/>
+  <!-- Becquet arriere -->
+  <path d="M36 46 L56 40 L56 48 L38 52 Z" fill="#1F2937"/>
+  <!-- Phares -->
+  <ellipse cx="220" cy="75" rx="8" ry="5" fill="#FEF08A"/>
+  <rect x="33" y="70" width="9" height="9" rx="3" fill="#FCA5A5"/>
+  <!-- Roues -->
+  <circle cx="74" cy="100" r="21" fill="#111827"/>
+  <circle cx="74" cy="100" r="12" fill="#E5E7EB"/>
+  <circle cx="74" cy="100" r="4" fill="#E63946"/>
+  <circle cx="186" cy="100" r="21" fill="#111827"/>
+  <circle cx="186" cy="100" r="12" fill="#E5E7EB"/>
+  <circle cx="186" cy="100" r="4" fill="#E63946"/>
+</svg>
