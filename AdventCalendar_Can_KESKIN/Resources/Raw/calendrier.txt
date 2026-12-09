@@ -1,0 +1,25 @@
+Can
+1;f1.png;son_depart.wav;Feux éteints ! La Formule 1 moderne peut passer de 0 à 100 km/h en environ 2,5 secondes et freiner de 200 à 0 km/h en moins de 2 secondes.
+2;moteur.png;son_moteur.wav;En 1886, Karl Benz dépose le brevet de la Benz Patent-Motorwagen : avec ses 0,75 cheval, elle est considérée comme la toute première automobile à moteur à essence.
+3;pneu.png;son_pitstop.wav;En Formule 1, un arrêt aux stands complet pour changer les 4 pneus dure moins de 2 secondes (le record officiel est de 1,80 seconde par McLaren en 2023).
+4;rallye.png;son_turbo.wav;Le Rallye Monte-Carlo, créé en 1911, est le plus ancien rallye encore disputé au monde : les pilotes y affrontent asphalte sec, pluie, verglas et neige sur une même spéciale.
+5;mans.png;son_moteur.wav;Les 24 Heures du Mans ont vu le jour en 1923 : sur une édition complète, les vainqueurs parcourent plus de 5 000 km, soit plus de 16 Grands Prix de Formule 1 d'affilée.
+6;casque.png;son_klaxon.wav;Sébastien Loeb détient un record légendaire en rallye WRC avec 9 titres de champion du monde remportés consécutivement entre 2004 et 2012.
+7;drapeau.png;son_victoire.wav;Le tout premier Grand Prix portant ce nom s'est couru en France, au Mans en 1906, sur un circuit routier de plus de 100 km pendant deux jours !
+8;moteur.png;son_turbo.wav;Le turbocompresseur utilise la force des gaz d'échappement pour comprimer l'air admis dans le moteur : sa turbine peut tourner à plus de 150 000 tours par minute.
+9;f1.png;son_moteur.wav;Une F1 génère tellement d'appui aérodynamique à haute vitesse qu'elle pourrait théoriquement rouler au plafond d'un tunnel à plus de 250 km/h !
+10;pneu.png;son_pitstop.wav;Au cours d'un Grand Prix, la température idéale de fonctionnement d'un pneu slick de Formule 1 se situe autour de 90 à 110 degrés Celsius.
+11;casque.png;son_klaxon.wav;Le rétroviseur intérieur a fait son apparition en course dès 1911 aux 500 Miles d'Indianapolis, permettant au pilote Ray Harroun de courir sans mécanicien embarqué.
+12;mans.png;son_moteur.wav;En 1991, la Mazda 787B est devenue la première voiture japonaise et la seule voiture à moteur rotatif Wankel à remporter les 24 Heures du Mans.
+13;rallye.png;son_turbo.wav;L'Audi Quattro (1980) a révolutionné le championnat du monde des rallyes en popularisant la transmission intégrale sur terre, gravier et neige.
+14;drapeau.png;son_depart.wav;Pourquoi le drapeau d'arrivée est-il à damier noir et blanc ? Parce qu'au début du XXe siècle, ce motif contrasté était le plus visible à travers la poussière des pistes.
+15;f1.png;son_pitstop.wav;Pendant une course très chaude, un pilote de F1 peut perdre jusqu'à 3 kg d'eau par transpiration et subir jusqu'à 5 à 6 G dans les virages rapides.
+16;moteur.png;son_klaxon.wav;Les freins en carbone-carbone d'une voiture de course atteignent régulièrement les 1 000 degrés Celsius au bout d'une ligne droite, devenant rouge vif.
+17;pneu.png;son_moteur.wav;En 1959, Volvo a inventé la ceinture de sécurité moderne à trois points et a offert le brevet gratuitement à tous les constructeurs pour sauver des vies.
+18;casque.png;son_victoire.wav;En 1950 à Silverstone, Giuseppe Farina remporte le tout premier Grand Prix de l'histoire du championnat du monde de Formule 1 au volant d'une Alfa Romeo.
+19;mans.png;son_turbo.wav;En 1988, la WM P88 Peugeot a atteint 405 km/h dans la ligne droite des Hunaudières au Mans, un record absolu avant l'ajout de deux chicanes.
+20;rallye.png;son_moteur.wav;En rallye, le copilote lit des notes codées décrivant chaque virage, bosse ou piège : une simple seconde d'hésitation peut faire manquer un freinage.
+21;f1.png;son_depart.wav;Le volant d'une Formule 1 moderne contient plus de 20 boutons et molettes pour régler le différentiel, la répartition de freinage et l'énergie hybride en roulant.
+22;moteur.png;son_klaxon.wav;Le saviez-vous ? Les essuie-glaces ont été inventés en 1903 par Mary Anderson, après avoir observé un conducteur de tramway rouler fenêtre ouverte sous la neige.
+23;drapeau.png;son_pitstop.wav;Sur le circuit mythique de Spa-Francorchamps, la météo est si imprévisible qu'il peut pleuvoir sur un virage pendant que le reste de la piste reste sec.
+24;casque.png;son_victoire.wav;Veille de Noël ! Comme en endurance, il faut ménager la mécanique avant le sprint final : Joyeux Réveillon et à demain pour Noël !

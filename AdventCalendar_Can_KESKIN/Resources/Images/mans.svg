@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="36" fill="#103421"/>
+  <circle cx="128" cy="128" r="102" fill="#16462D" stroke="#F4C430" stroke-width="4"/>
+  <!-- Faisceaux de phares -->
+  <polygon points="204,136 244,114 244,158" fill="#FFF3B0" opacity="0.35"/>
+  <!-- Prototype Le Mans -->
+  <path d="M36 146 L48 122 L92 114 L118 96 L154 96 L180 116 L214 128 L214 154 L36 154 Z" fill="#F8F9FA"/>
+  <path d="M44 134 L210 134 L210 144 L44 144 Z" fill="#D62828"/>
+  <!-- Bulle cockpit -->
+  <path d="M116 100 L152 100 L172 118 L102 118 Z" fill="#1D3557"/>
+  <!-- Aileron requin et aileron arriere -->
+  <path d="M50 120 L50 96 L94 114 Z" fill="#D62828"/>
+  <rect x="34" y="92" width="22" height="8" rx="2" fill="#1F2421"/>
+  <!-- Phare -->
+  <ellipse cx="204" cy="134" rx="7" ry="4" fill="#FFF3B0"/>
+  <!-- Badge rond dore sans texte -->
+  <circle cx="132" cy="138" r="14" fill="#1F2421" stroke="#F4C430" stroke-width="2"/>
+  <path d="M123 133 H130 V138 H123 V143 H130" fill="none" stroke="#F4C430" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M135 132 V139 H141 M141 132 V143" fill="none" stroke="#F4C430" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Roues -->
+  <circle cx="78" cy="156" r="22" fill="#1F2421"/>
+  <circle cx="78" cy="156" r="11" fill="#D9D9D9"/>
+  <circle cx="176" cy="156" r="22" fill="#1F2421"/>
+  <circle cx="176" cy="156" r="11" fill="#D9D9D9"/>
+</svg>

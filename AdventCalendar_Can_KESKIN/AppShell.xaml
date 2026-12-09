@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+============================================================================
+Auteur      : Can KESKIN
+Projet      : TP3 - Carte & Calendrier de Noël (.NET MAUI)
+Fichier     : AppShell.xaml
+Description : Coquille principale de l'application qui affiche MainPage.
+============================================================================
+-->
+<Shell
+    x:Class="AdventCalendar_Can_KESKIN.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:AdventCalendar_Can_KESKIN"
+    Title="Calendrier de Noël"
+    Shell.NavBarIsVisible="False">
+
+    <ShellContent
+        Title="Calendrier de Noël"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>

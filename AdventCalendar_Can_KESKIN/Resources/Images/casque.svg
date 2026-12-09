@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="36" fill="#103421"/>
+  <circle cx="128" cy="128" r="102" fill="#16462D" stroke="#F4C430" stroke-width="4"/>
+  <!-- Coque du casque -->
+  <path d="M62 142 C62 84, 102 62, 138 62 C178 62, 198 92, 198 134 L198 168 C198 178, 188 184, 176 184 L82 184 C68 184, 62 170, 62 142 Z" fill="#D62828"/>
+  <!-- Bande blanche et doree -->
+  <path d="M74 108 L184 96 L188 112 L70 124 Z" fill="#FFFFFF"/>
+  <path d="M72 124 L188 112 L189 120 L71 132 Z" fill="#F4C430"/>
+  <!-- Visiere -->
+  <path d="M124 114 L196 112 L196 148 L128 150 C118 150, 114 126, 124 114 Z" fill="#1D3557" stroke="#ADB5BD" stroke-width="3"/>
+  <line x1="138" y1="122" x2="178" y2="120" stroke="#A8DADC" stroke-width="4" stroke-linecap="round"/>
+  <!-- Mentonniere -->
+  <rect x="134" y="160" width="44" height="10" rx="5" fill="#212529"/>
+  <!-- Pivot visiere -->
+  <circle cx="110" cy="134" r="9" fill="#F4C430"/>
+  <circle cx="110" cy="134" r="4" fill="#212529"/>
+</svg>
