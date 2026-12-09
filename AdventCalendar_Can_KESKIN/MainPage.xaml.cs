@@ -4,10 +4,10 @@
 // Fichier     : MainPage.xaml.cs
 // Description : Logique principale du calendrier de l'Avent :
 //               1. Lecture du fichier calendrier.txt (prénom + 24 faits auto)
-//               2. Utilisation stricte de la date réelle du système (DateTime.Today)
-//               3. Verrouillage des jours suivants jusqu'à leur date réelle
-//               4. Musique de fond + bruitage par case + clic interactif sur l'image
-//               5. Effets de bokeh colorés et pluie de BMW (Série 3, Série 1, M4)
+//               2. Verrouillage strict des jours suivants selon DateTime.Today
+//               3. Musique de fond, bruitages par case, mode Turbo et clic image
+//               4. Effets de bokeh, guirlande clignotante et pluie de BMW
+//               5. Barre de progression et navigation ◀ / ▶ entre cases ouvertes
 // ============================================================================
 
 using System.Globalization;
@@ -18,7 +18,7 @@ using Microsoft.Maui.Controls.Shapes;
 namespace AdventCalendar_Can_KESKIN;
 
 /// <summary>
-/// Page principale affichant la carte du jour, la grille des 24 cases et les animations de fond.
+/// Page principale affichant la carte du jour, la grille des 24 cases et les animations.
 /// </summary>
 public partial class MainPage : ContentPage
 {
@@ -39,8 +39,9 @@ public partial class MainPage : ContentPage
     private IDispatcherTimer? _timerCompteARebours;
     private IDispatcherTimer? _timerAnimationsFond;
 
-    // Liste des 24 boutons de la grille
+    // Liste des 24 boutons de la grille et ampoules de la guirlande
     private readonly List<Button> _boutonsJours = new List<Button>();
+    private readonly List<Ellipse> _ampoulesGuirlande = new List<Ellipse>();
 
     // Générateur aléatoire pour les positions et vitesses du bokeh et des voitures
     private readonly Random _random = new Random();
@@ -58,7 +59,9 @@ public partial class MainPage : ContentPage
     private readonly List<double> _voitureY = new List<double>();
     private readonly List<double> _voitureVitesse = new List<double>();
     private readonly List<double> _voitureLargeur = new List<double>();
+
     private bool _pluieActive = true;
+    private double _multiplicateurVitesse = 1.0;
     private double _tempsAnimation = 0;
 
     /// <summary>
@@ -68,7 +71,8 @@ public partial class MainPage : ContentPage
     {
         InitializeComponent();
 
-        // Construction des 24 cases, du bokeh et des voitures qui tombent
+        // Construction des éléments visuels dynamiques
+        CreerGuirlandeNoel();
         CreerGrilleCalendrier();
         CreerEffetsBokeh();
         CreerPluieVoitures();
@@ -82,7 +86,7 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Charge le fichier calendrier.txt, lance la musique de fond et affiche la carte du jour.
+    /// Charge calendrier.txt, démarre la musique de fond et affiche la carte du jour.
     /// </summary>
     private async Task InitialiserCalendrierAsync()
     {
@@ -132,7 +136,32 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Crée 14 cercles de bokeh lumineux et colorés dans le calque d'arrière-plan.
+    /// Crée 10 petites ampoules colorées en haut de la carte pour former une guirlande clignotante.
+    /// </summary>
+    private void CreerGuirlandeNoel()
+    {
+        string[] couleurs = { "#EF4444", "#FACC15", "#10B981", "#38BDF8", "#F472B6" };
+
+        GuirlandeNoel.Children.Clear();
+        _ampoulesGuirlande.Clear();
+
+        for (int i = 0; i < 10; i++)
+        {
+            Ellipse ampoule = new Ellipse
+            {
+                WidthRequest = 10,
+                HeightRequest = 10,
+                Fill = new SolidColorBrush(Color.FromArgb(couleurs[i % couleurs.Length])),
+                Opacity = 0.9
+            };
+
+            GuirlandeNoel.Children.Add(ampoule);
+            _ampoulesGuirlande.Add(ampoule);
+        }
+    }
+
+    /// <summary>
+    /// Crée 16 cercles de bokeh lumineux et colorés dans le calque d'arrière-plan.
     /// </summary>
     private void CreerEffetsBokeh()
     {
@@ -146,9 +175,9 @@ public partial class MainPage : ContentPage
             "#FFFFFF"  // Blanc neige
         };
 
-        for (int i = 0; i < 14; i++)
+        for (int i = 0; i < 16; i++)
         {
-            double taille = _random.Next(65, 165);
+            double taille = _random.Next(55, 165);
             double x = _random.Next(0, 1200);
             double y = _random.Next(0, 900);
 
@@ -198,7 +227,7 @@ public partial class MainPage : ContentPage
             {
                 Source = modelesVoitures[i % modelesVoitures.Length],
                 Aspect = Aspect.AspectFit,
-                Opacity = 0.48,
+                Opacity = 0.5,
                 Rotation = _random.Next(-14, 15)
             };
 
@@ -214,7 +243,7 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Démarre le timer d'animation (toutes les 40 ms) pour déplacer les voitures et faire briller le bokeh.
+    /// Démarre le timer d'animation (toutes les 40 ms) pour le bokeh, la guirlande et les BMW.
     /// </summary>
     private void DemarrerTimerAnimationsFond()
     {
@@ -225,7 +254,7 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Met à jour à chaque image la position des BMW qui tombent et la lueur des cercles de bokeh.
+    /// Met à jour les cercles de bokeh, le clignotement de la guirlande et la descente des BMW.
     /// </summary>
     private void AnimerArrierePlan()
     {
@@ -233,7 +262,14 @@ public partial class MainPage : ContentPage
         double hauteurEcran = Height > 0 ? Height : 850;
         _tempsAnimation += 0.05;
 
-        // 1. Animation douce des cercles de bokeh
+        // 1. Clignotement doux de la guirlande sur la carte
+        for (int i = 0; i < _ampoulesGuirlande.Count; i++)
+        {
+            double onde = Math.Sin(_tempsAnimation * 2.5 + i * 0.9);
+            _ampoulesGuirlande[i].Opacity = onde > 0 ? 1.0 : 0.3;
+        }
+
+        // 2. Flottement des cercles de bokeh colorés
         for (int i = 0; i < _cerclesBokeh.Count; i++)
         {
             _bokehY[i] -= _bokehVitesseY[i];
@@ -244,11 +280,11 @@ public partial class MainPage : ContentPage
             }
 
             Ellipse cercle = _cerclesBokeh[i];
-            cercle.Opacity = 0.12 + 0.14 * (0.5 + 0.5 * Math.Sin(_tempsAnimation + _bokehPhase[i]));
+            cercle.Opacity = 0.12 + 0.15 * (0.5 + 0.5 * Math.Sin(_tempsAnimation + _bokehPhase[i]));
             AbsoluteLayout.SetLayoutBounds(cercle, new Rect(_bokehX[i], _bokehY[i], cercle.WidthRequest, cercle.HeightRequest));
         }
 
-        // 2. Animation des BMW qui tombent du ciel
+        // 3. Descente des BMW qui tombent du ciel
         if (!_pluieActive)
         {
             return;
@@ -256,11 +292,8 @@ public partial class MainPage : ContentPage
 
         for (int i = 0; i < _voituresFond.Count; i++)
         {
-            _voitureY[i] += _voitureVitesse[i];
-
-            // Léger balancement horizontal pendant la descente
-            double decalageX = Math.Sin(_tempsAnimation + i) * 0.5;
-            _voitureX[i] += decalageX;
+            _voitureY[i] += _voitureVitesse[i] * _multiplicateurVitesse;
+            _voitureX[i] += Math.Sin(_tempsAnimation + i) * 0.5;
 
             if (_voitureY[i] > hauteurEcran + 80)
             {
@@ -338,26 +371,89 @@ public partial class MainPage : ContentPage
     }
 
     /// <summary>
-    /// Clic sur une case de la grille : les jours futurs restent strictement inaccessibles.
+    /// Clic sur une case de la grille :
+    /// - Si la case est débloquée, on ouvre sa carte avec son bruitage.
+    /// - Si la case est future, elle reste inaccessible (secousse + son verrouillé + message).
     /// </summary>
-    private void OnCaseJourClicked(object? sender, EventArgs e)
+    private async void OnCaseJourClicked(object? sender, EventArgs e)
     {
         if (sender is Button bouton && bouton.CommandParameter is int jourClique)
         {
             if (jourClique > ObtenirJourMaxDebloque())
             {
+                // Case future verrouillée : on ne révèle jamais son contenu
                 _ = _audio.JouerBruitageAsync("son_verrouille.wav");
+                LblInfoGrille.Text = $"🔒 Patience ! La case n°{jourClique} s'ouvrira le {jourClique} décembre.";
+
+                // Petite secousse horizontale sur le bouton verrouillé
+                await bouton.TranslateToAsync(-6, 0, 50);
+                await bouton.TranslateToAsync(6, 0, 50);
+                await bouton.TranslateToAsync(0, 0, 50);
                 return;
             }
 
+            LblInfoGrille.Text = "Clique sur une case ouverte pour revoir son anecdote. Les jours suivants restent verrouillés !";
             DateTime dateCase = new DateTime(DateTime.Today.Year, 12, jourClique);
             AfficherCarte(dateCase, jouerSon: true);
         }
     }
 
     /// <summary>
-    /// Interaction directe quand on clique/touche l'illustration de la carte :
-    /// fait rebondir l'image et rejoue le bruitage du jour.
+    /// Bouton ◀ : affiche la case débloquée précédente.
+    /// </summary>
+    private void OnJourPrecedentClicked(object? sender, EventArgs e)
+    {
+        if (_dateAffichee.Month == 12 && _dateAffichee.Day > 1)
+        {
+            int jourPrecedent = Math.Min(_dateAffichee.Day - 1, ObtenirJourMaxDebloque());
+            if (jourPrecedent >= 1)
+            {
+                AfficherCarte(new DateTime(DateTime.Today.Year, 12, jourPrecedent), jouerSon: true);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Bouton ▶ : affiche la case débloquée suivante (sans jamais dépasser le jour actuel).
+    /// </summary>
+    private void OnJourSuivantClicked(object? sender, EventArgs e)
+    {
+        int maxDebloque = ObtenirJourMaxDebloque();
+        if (_dateAffichee.Month == 12 && _dateAffichee.Day < maxDebloque)
+        {
+            AfficherCarte(new DateTime(DateTime.Today.Year, 12, _dateAffichee.Day + 1), jouerSon: true);
+        }
+    }
+
+    /// <summary>
+    /// Bouton ⚡ Turbo : accélère temporairement la pluie de BMW pendant 2,5 secondes avec un bruit de turbo !
+    /// </summary>
+    private async void OnTurboClicked(object? sender, EventArgs e)
+    {
+        if (!_pluieActive)
+        {
+            _pluieActive = true;
+            CalqueVoitures.IsVisible = true;
+            BtnPluie.Text = "🚗 BMW : ON";
+            BtnPluie.BackgroundColor = Color.FromArgb("#0066B1");
+        }
+
+        _ = _audio.JouerBruitageAsync("son_turbo.wav");
+        _multiplicateurVitesse = 4.2;
+        BtnTurbo.Text = "🔥 TURBO !";
+        BtnTurbo.BackgroundColor = Color.FromArgb("#EF4444");
+        BtnTurbo.TextColor = Color.FromArgb("#FFFDF7");
+
+        await Task.Delay(2500);
+
+        _multiplicateurVitesse = 1.0;
+        BtnTurbo.Text = "⚡ Turbo";
+        BtnTurbo.BackgroundColor = Color.FromArgb("#F59E0B");
+        BtnTurbo.TextColor = Color.FromArgb("#1F2937");
+    }
+
+    /// <summary>
+    /// Clic sur l'illustration de la carte : fait rebondir l'image et rejoue le bruitage du jour.
     /// </summary>
     private async void OnImageCarteTapped(object? sender, TappedEventArgs e)
     {
@@ -463,6 +559,7 @@ public partial class MainPage : ContentPage
 
         MettreAJourCompteARebours();
         MettreAJourGrille();
+        MettreAJourBoutonsNavigation();
 
         if (jouerSon && !string.IsNullOrEmpty(sonAJouer))
         {
@@ -470,6 +567,25 @@ public partial class MainPage : ContentPage
         }
 
         _ = AnimerCarteAsync();
+    }
+
+    /// <summary>
+    /// Met à jour l'état des boutons ◀ et ▶ ainsi que la barre de progression.
+    /// </summary>
+    private void MettreAJourBoutonsNavigation()
+    {
+        int maxDebloque = ObtenirJourMaxDebloque();
+        bool enAvent = _dateAffichee.Month == 12 && _dateAffichee.Day >= 1 && _dateAffichee.Day <= 24;
+
+        BtnPrecedent.IsEnabled = enAvent && _dateAffichee.Day > 1;
+        BtnPrecedent.Opacity = BtnPrecedent.IsEnabled ? 1.0 : 0.35;
+
+        BtnSuivant.IsEnabled = enAvent && _dateAffichee.Day < maxDebloque;
+        BtnSuivant.Opacity = BtnSuivant.IsEnabled ? 1.0 : 0.35;
+
+        // Mise à jour de la barre de progression
+        LblProgression.Text = $"🏆 Progression : {maxDebloque} / 24 cases débloquées";
+        BarreProgression.Progress = maxDebloque / 24.0;
     }
 
     /// <summary>
@@ -512,7 +628,6 @@ public partial class MainPage : ContentPage
         int maxJourDebloque = ObtenirJourMaxDebloque();
         int jourActif = (_dateAffichee.Month == 12 && _dateAffichee.Day <= 24) ? _dateAffichee.Day : 0;
 
-        // Couleurs festives / Motorsport pour les cases déjà ouvertes
         string[] couleursOuvertes = { "#10B981", "#0284C7", "#E11D48" };
 
         for (int i = 0; i < _boutonsJours.Count; i++)
@@ -522,7 +637,6 @@ public partial class MainPage : ContentPage
 
             if (jour <= maxJourDebloque)
             {
-                bouton.IsEnabled = true;
                 bouton.Text = jour.ToString();
 
                 if (jour == jourActif)
@@ -538,7 +652,7 @@ public partial class MainPage : ContentPage
             }
             else
             {
-                bouton.IsEnabled = false;
+                // Case future : marquée verrouillée (un clic déclenche seulement la secousse + message)
                 bouton.Text = $"🔒 {jour}";
                 bouton.BackgroundColor = Color.FromArgb("#3D0B10");
                 bouton.TextColor = Color.FromArgb("#A9898D");

@@ -5,11 +5,10 @@ Auteur      : Can KESKIN
 Projet      : TP3 - Carte & Calendrier de Noël Auto & Sport Auto (.NET MAUI)
 Fichier     : MainPage.xaml
 Description : Interface principale colorée et interactive :
-              - Arrière-plan dégradé avec effets de bokeh lumineux animés
-              - Pluie de voitures (BMW Série 3, Série 1, M4) en arrière-plan
-              - En-tête avec boutons Son et Pluie de voitures
-              - Carte du jour interactive (clic sur l'image = boost + bruitage)
-              - Grille des 24 cases (jours futurs strictement verrouillés)
+              - Arrière-plan dégradé avec bokeh coloré, flocons et pluie de BMW
+              - En-tête avec boutons Turbo, Pluie BMW et Son
+              - Carte du jour avec guirlande clignotante, navigation ◀ / ▶ et clic image
+              - Barre de progression + grille des 24 cases (jours futurs verrouillés)
 ============================================================================
 -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -25,10 +24,10 @@ Description : Interface principale colorée et interactive :
         </LinearGradientBrush>
     </ContentPage.Background>
 
-    <!-- Grille racine superposant : 1) Bokeh, 2) Voitures qui tombent, 3) Contenu -->
+    <!-- Grille racine superposant : 1) Bokeh + Neige, 2) BMW qui tombent, 3) Contenu -->
     <Grid>
 
-        <!-- COUCHE 1 : Cercles de bokeh colorés et lumineux (non cliquables) -->
+        <!-- COUCHE 1 : Cercles de bokeh colorés et flocons de neige (non cliquables) -->
         <AbsoluteLayout
             x:Name="CalqueBokeh"
             InputTransparent="True" />
@@ -42,12 +41,12 @@ Description : Interface principale colorée et interactive :
         <ScrollView>
             <VerticalStackLayout
                 Padding="24,20,24,32"
-                Spacing="20"
-                MaximumWidthRequest="780"
+                Spacing="18"
+                MaximumWidthRequest="790"
                 HorizontalOptions="Center">
 
                 <!-- ============================================================ -->
-                <!-- 1. EN-TÊTE : TITRE + BOUTONS INTERACTIFS (PLUIE & SON)       -->
+                <!-- 1. EN-TÊTE : TITRE + BOUTONS INTERACTIFS (TURBO, BMW, SON)   -->
                 <!-- ============================================================ -->
                 <Border
                     BackgroundColor="#CC3B0B19"
@@ -58,7 +57,7 @@ Description : Interface principale colorée et interactive :
                         <RoundRectangle CornerRadius="18" />
                     </Border.StrokeShape>
 
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                         <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
                             <Label
                                 Text="🏎️ Calendrier de l'Avent Sport Auto"
@@ -72,6 +71,17 @@ Description : Interface principale colorée et interactive :
                         </VerticalStackLayout>
 
                         <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                            <Button
+                                x:Name="BtnTurbo"
+                                Text="⚡ Turbo"
+                                Clicked="OnTurboClicked"
+                                BackgroundColor="#F59E0B"
+                                TextColor="#1F2937"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                CornerRadius="12"
+                                Padding="12,10" />
+
                             <Button
                                 x:Name="BtnPluie"
                                 Text="🚗 BMW : ON"
@@ -104,7 +114,7 @@ Description : Interface principale colorée et interactive :
                     x:Name="CarteNoel"
                     Stroke="#FACC15"
                     StrokeThickness="2.5"
-                    Padding="24,20">
+                    Padding="24,18">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                             <GradientStop Color="#E6155338" Offset="0.0" />
@@ -118,23 +128,41 @@ Description : Interface principale colorée et interactive :
                         <Shadow Brush="#000000" Offset="0,10" Radius="22" Opacity="0.45" />
                     </Border.Shadow>
 
-                    <VerticalStackLayout Spacing="13" HorizontalOptions="Center">
+                    <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+
+                        <!-- Guirlande lumineuse clignotante (remplie en C#) -->
+                        <HorizontalStackLayout
+                            x:Name="GuirlandeNoel"
+                            Spacing="14"
+                            HorizontalOptions="Center" />
 
                         <!-- Petite barre tricolore style Motorsport -->
                         <HorizontalStackLayout Spacing="4" HorizontalOptions="Center">
-                            <BoxView Color="#38BDF8" WidthRequest="34" HeightRequest="5" CornerRadius="3" />
-                            <BoxView Color="#1D4ED8" WidthRequest="34" HeightRequest="5" CornerRadius="3" />
-                            <BoxView Color="#EF4444" WidthRequest="34" HeightRequest="5" CornerRadius="3" />
+                            <BoxView Color="#38BDF8" WidthRequest="34" HeightRequest="4" CornerRadius="2" />
+                            <BoxView Color="#1D4ED8" WidthRequest="34" HeightRequest="4" CornerRadius="2" />
+                            <BoxView Color="#EF4444" WidthRequest="34" HeightRequest="4" CornerRadius="2" />
                         </HorizontalStackLayout>
 
-                        <!-- Badge du jour -->
-                        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
-                            <Label Text="🏁" FontSize="18" VerticalOptions="Center" />
+                        <!-- Navigation ◀ [Badge du jour] ▶ -->
+                        <HorizontalStackLayout Spacing="12" HorizontalOptions="Center" VerticalOptions="Center">
+                            <Button
+                                x:Name="BtnPrecedent"
+                                Text="◀"
+                                Clicked="OnJourPrecedentClicked"
+                                BackgroundColor="#1F2937"
+                                TextColor="#FACC15"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                CornerRadius="18"
+                                WidthRequest="38"
+                                HeightRequest="38"
+                                Padding="0" />
+
                             <Border
                                 BackgroundColor="#B91C1C"
                                 Stroke="#FACC15"
                                 StrokeThickness="1.2"
-                                Padding="16,5">
+                                Padding="16,6">
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="14" />
                                 </Border.StrokeShape>
@@ -143,16 +171,29 @@ Description : Interface principale colorée et interactive :
                                     Text="Case n°1 / 24"
                                     FontSize="13"
                                     FontAttributes="Bold"
-                                    TextColor="#FFFDF7" />
+                                    TextColor="#FFFDF7"
+                                    VerticalTextAlignment="Center" />
                             </Border>
-                            <Label Text="🎄" FontSize="18" VerticalOptions="Center" />
+
+                            <Button
+                                x:Name="BtnSuivant"
+                                Text="▶"
+                                Clicked="OnJourSuivantClicked"
+                                BackgroundColor="#1F2937"
+                                TextColor="#FACC15"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                CornerRadius="18"
+                                WidthRequest="38"
+                                HeightRequest="38"
+                                Padding="0" />
                         </HorizontalStackLayout>
 
                         <!-- Prénom personnalisé -->
                         <Label
                             x:Name="LblPrenom"
                             Text="Bonjour Can !"
-                            FontSize="31"
+                            FontSize="30"
                             FontAttributes="Bold"
                             TextColor="#FFFDF7"
                             HorizontalTextAlignment="Center" />
@@ -172,8 +213,8 @@ Description : Interface principale colorée et interactive :
                             BackgroundColor="#103421"
                             Stroke="#FACC15"
                             StrokeThickness="2.5"
-                            WidthRequest="225"
-                            HeightRequest="225"
+                            WidthRequest="220"
+                            HeightRequest="220"
                             Padding="8"
                             HorizontalOptions="Center">
                             <Border.StrokeShape>
@@ -202,7 +243,7 @@ Description : Interface principale colorée et interactive :
                             Stroke="#34D399"
                             StrokeThickness="1.2"
                             Padding="18,14"
-                            MaximumWidthRequest="580"
+                            MaximumWidthRequest="590"
                             HorizontalOptions="Center">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="16" />
@@ -253,7 +294,7 @@ Description : Interface principale colorée et interactive :
                 </Border>
 
                 <!-- ============================================================ -->
-                <!-- 3. GRILLE DES 24 CASES (JOURS FUTURS VERROUILLÉS)            -->
+                <!-- 3. PROGRESSION + GRILLE DES 24 CASES                         -->
                 <!-- ============================================================ -->
                 <Border
                     BackgroundColor="#CC3B0B19"
@@ -272,8 +313,27 @@ Description : Interface principale colorée et interactive :
                             TextColor="#FFFDF7"
                             HorizontalTextAlignment="Center" />
 
+                        <!-- Barre de progression vers Noël -->
+                        <VerticalStackLayout Spacing="6" Padding="10,0">
+                            <Label
+                                x:Name="LblProgression"
+                                Text="🏆 Progression : 0 / 24 cases débloquées"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                TextColor="#FDE68A"
+                                HorizontalTextAlignment="Center" />
+
+                            <ProgressBar
+                                x:Name="BarreProgression"
+                                Progress="0"
+                                ProgressColor="#FACC15"
+                                HeightRequest="8" />
+                        </VerticalStackLayout>
+
+                        <!-- Petit message de retour si on clique sur une case verrouillée -->
                         <Label
-                            Text="Clique sur une case ouverte pour revoir son anecdote et déclencher son bruitage. Les jours suivants restent verrouillés !"
+                            x:Name="LblInfoGrille"
+                            Text="Clique sur une case ouverte pour revoir son anecdote. Les jours suivants restent verrouillés !"
                             FontSize="13"
                             TextColor="#FDE68A"
                             HorizontalTextAlignment="Center" />
