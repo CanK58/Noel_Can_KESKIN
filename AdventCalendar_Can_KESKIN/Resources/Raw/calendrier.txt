@@ -7,14 +7,14 @@ Can
 6;casque.png;son_klaxon.wav;Sébastien Loeb détient un record légendaire en rallye WRC avec 9 titres de champion du monde remportés consécutivement entre 2004 et 2012.
 7;drapeau.png;son_victoire.wav;Le tout premier Grand Prix portant ce nom s'est couru en France, au Mans en 1906, sur un circuit routier de plus de 100 km pendant deux jours !
 8;moteur.png;son_turbo.wav;Le turbocompresseur utilise la force des gaz d'échappement pour comprimer l'air admis dans le moteur : sa turbine peut tourner à plus de 150 000 tours par minute.
-9;f1.png;son_moteur.wav;Une F1 génère tellement d'appui aérodynamique à haute vitesse qu'elle pourrait théoriquement rouler au plafond d'un tunnel à plus de 250 km/h !
+9;bmw_serie3.png;son_moteur.wav;Née en 1975, la BMW Série 3 est devenue une référence mondiale des berlines sportives : sa version M3 E30 a même dominé les championnats de tourisme DTM !
 10;pneu.png;son_pitstop.wav;Au cours d'un Grand Prix, la température idéale de fonctionnement d'un pneu slick de Formule 1 se situe autour de 90 à 110 degrés Celsius.
-11;casque.png;son_klaxon.wav;Le rétroviseur intérieur a fait son apparition en course dès 1911 aux 500 Miles d'Indianapolis, permettant au pilote Ray Harroun de courir sans mécanicien embarqué.
+11;bmw_serie1.png;son_klaxon.wav;Lancée en 2004, la BMW Série 1 a longtemps été la seule compacte de sa catégorie à proposer une architecture à propulsion et un moteur 6 cylindres en ligne.
 12;mans.png;son_moteur.wav;En 1991, la Mazda 787B est devenue la première voiture japonaise et la seule voiture à moteur rotatif Wankel à remporter les 24 Heures du Mans.
 13;rallye.png;son_turbo.wav;L'Audi Quattro (1980) a révolutionné le championnat du monde des rallyes en popularisant la transmission intégrale sur terre, gravier et neige.
 14;drapeau.png;son_depart.wav;Pourquoi le drapeau d'arrivée est-il à damier noir et blanc ? Parce qu'au début du XXe siècle, ce motif contrasté était le plus visible à travers la poussière des pistes.
 15;f1.png;son_pitstop.wav;Pendant une course très chaude, un pilote de F1 peut perdre jusqu'à 3 kg d'eau par transpiration et subir jusqu'à 5 à 6 G dans les virages rapides.
-16;moteur.png;son_klaxon.wav;Les freins en carbone-carbone d'une voiture de course atteignent régulièrement les 1 000 degrés Celsius au bout d'une ligne droite, devenant rouge vif.
+16;bmw_m4.png;son_turbo.wav;La BMW M4 Competition cache sous son capot un 6 cylindres en ligne bi-turbo de plus de 500 chevaux capable d'abattre le 0 à 100 km/h en environ 3,5 secondes.
 17;pneu.png;son_moteur.wav;En 1959, Volvo a inventé la ceinture de sécurité moderne à trois points et a offert le brevet gratuitement à tous les constructeurs pour sauver des vies.
 18;casque.png;son_victoire.wav;En 1950 à Silverstone, Giuseppe Farina remporte le tout premier Grand Prix de l'histoire du championnat du monde de Formule 1 au volant d'une Alfa Romeo.
 19;mans.png;son_turbo.wav;En 1988, la WM P88 Peugeot a atteint 405 km/h dans la ligne droite des Hunaudières au Mans, un record absolu avant l'ajout de deux chicanes.
